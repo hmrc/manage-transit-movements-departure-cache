@@ -296,48 +296,51 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
         val result  = route(app, request).value
 
         status(result) shouldEqual OK
-        contentAsJson(result) shouldEqual Json.parse(s"""
-            |{
-            |  "eoriNumber": "$eoriNumber",
-            |  "totalMovements": 2,
-            |  "totalMatchingMovements": 2,
-            |  "userAnswers": [
-            |    {
-            |      "lrn": "${userAnswer1.lrn}",
-            |      "_links": {
-            |        "self": {
-            |          "href": "/manage-transit-movements-departure-cache/user-answers/${userAnswer1.lrn}"
-            |        }
-            |      },
-            |      "createdAt": "${userAnswer1.createdAt}",
-            |      "lastUpdated": "${userAnswer1.lastUpdated}",
-            |      "expiresInDays": 30,
-            |      "_id": "${userAnswer1.id}",
-            |      "isSubmitted": "${userAnswer1.metadata.isSubmitted.asString}"
-            |    },
-            |    {
-            |      "lrn": "${userAnswer2.lrn}",
-            |      "_links": {
-            |        "self": {
-            |          "href": "/manage-transit-movements-departure-cache/user-answers/${userAnswer2.lrn}"
-            |        }
-            |      },
-            |      "createdAt": "${userAnswer2.createdAt}",
-            |      "lastUpdated": "${userAnswer2.lastUpdated}",
-            |      "expiresInDays": 30,
-            |      "_id": "${userAnswer2.id}",
-            |      "isSubmitted": "${userAnswer2.metadata.isSubmitted.asString}"
-            |    }
-            |  ]
-            |}
-            |""".stripMargin)
+        contentAsJson(result) shouldEqual Json.parse(
+          s"""
+             |{
+             |  "eoriNumber": "$eoriNumber",
+             |  "totalMovements": 2,
+             |  "totalMatchingMovements": 2,
+             |  "userAnswers": [
+             |    {
+             |      "lrn": "${userAnswer1.lrn}",
+             |      "_links": {
+             |        "self": {
+             |          "href": "/manage-transit-movements-departure-cache/user-answers/${userAnswer1.lrn}"
+             |        }
+             |      },
+             |      "createdAt": "${userAnswer1.createdAt}",
+             |      "lastUpdated": "${userAnswer1.lastUpdated}",
+             |      "expiresInDays": 30,
+             |      "_id": "${userAnswer1.id}",
+             |      "isSubmitted": "${userAnswer1.metadata.isSubmitted.asString}"
+             |    },
+             |    {
+             |      "lrn": "${userAnswer2.lrn}",
+             |      "_links": {
+             |        "self": {
+             |          "href": "/manage-transit-movements-departure-cache/user-answers/${userAnswer2.lrn}"
+             |        }
+             |      },
+             |      "createdAt": "${userAnswer2.createdAt}",
+             |      "lastUpdated": "${userAnswer2.lastUpdated}",
+             |      "expiresInDays": 30,
+             |      "_id": "${userAnswer2.id}",
+             |      "isSubmitted": "${userAnswer2.metadata.isSubmitted.asString}"
+             |    }
+             |  ]
+             |}
+             |""".stripMargin
+        )
         verify(mockCacheRepository).getAll(eqTo(eoriNumber), any(), any(), any(), any(), any())
       }
     }
 
     "return 500" when {
       "read from mongo fails" in {
-        when(mockCacheRepository.getAll(any(), any(), any(), any(), any(), any())).thenReturn(Future.failed(new Throwable()))
+        when(mockCacheRepository.getAll(any(), any(), any(), any(), any(), any()))
+          .thenReturn(Future.failed(new Throwable()))
 
         val request = FakeRequest(GET, routes.CacheController.getAll().url)
         val result  = route(app, request).value
@@ -404,11 +407,11 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
           .thenReturn(Future.successful(true))
 
         val json = Json.parse(s"""
-            |{
-            |  "departureId" : "$departureId",
-            |  "type" : "IE055"
-            |}
-            |""".stripMargin)
+                                 |{
+                                 |  "departureId" : "$departureId",
+                                 |  "type" : "IE055"
+                                 |}
+                                 |""".stripMargin)
 
         val request = FakeRequest(POST, routes.CacheController.handleErrors(lrn).url)
           .withJsonBody(json)
@@ -428,11 +431,11 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
           .thenReturn(Future.successful(None))
 
         val json = Json.parse(s"""
-            |{
-            |  "departureId" : "$departureId",
-            |  "type" : "IE055"
-            |}
-            |""".stripMargin)
+                                 |{
+                                 |  "departureId" : "$departureId",
+                                 |  "type" : "IE055"
+                                 |}
+                                 |""".stripMargin)
 
         val request = FakeRequest(POST, routes.CacheController.handleErrors(lrn).url)
           .withJsonBody(json)
@@ -449,10 +452,10 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
     "return 400" when {
       "request body can't be read as a Rejection" in {
         val json = Json.parse(s"""
-            |{
-            |  "foo" : "bar"
-            |}
-            |""".stripMargin)
+                                 |{
+                                 |  "foo" : "bar"
+                                 |}
+                                 |""".stripMargin)
 
         val request = FakeRequest(POST, routes.CacheController.handleErrors(lrn).url)
           .withJsonBody(json)
@@ -479,11 +482,11 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
           .thenReturn(Future.successful(false))
 
         val json = Json.parse(s"""
-             |{
-             |  "departureId" : "$departureId",
-             |  "type" : "IE055"
-             |}
-             |""".stripMargin)
+                                 |{
+                                 |  "departureId" : "$departureId",
+                                 |  "type" : "IE055"
+                                 |}
+                                 |""".stripMargin)
 
         val request = FakeRequest(POST, routes.CacheController.handleErrors(lrn).url)
           .withJsonBody(json)
@@ -501,11 +504,11 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
   "isRejectionAmendable" should {
 
     val json = Json.parse(s"""
-         |{
-         |  "departureId" : "$departureId",
-         |  "type" : "IE055"
-         |}
-         |""".stripMargin)
+                             |{
+                             |  "departureId" : "$departureId",
+                             |  "type" : "IE055"
+                             |}
+                             |""".stripMargin)
 
     "return 200 with true" when {
 
@@ -604,10 +607,10 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
     "return 400" when {
       "request body can't be read as a departure ID" in {
         val json = Json.parse(s"""
-            |{
-            |  "foo" : "bar"
-            |}
-            |""".stripMargin)
+                                 |{
+                                 |  "foo" : "bar"
+                                 |}
+                                 |""".stripMargin)
 
         val request = FakeRequest(PATCH, routes.CacheController.prepareForAmendment(lrn).url)
           .withJsonBody(json)
@@ -708,4 +711,5 @@ class CacheControllerSpec extends SpecBase with AppWithDefaultMockFixtures with 
       }
     }
   }
+
 }

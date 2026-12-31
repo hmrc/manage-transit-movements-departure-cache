@@ -22,7 +22,7 @@ import play.api.libs.json.{JsObject, Json}
 import javax.inject.Inject
 
 class UserAnswersSummaryService @Inject() (
-  dateTimeService: DateTimeService
+    dateTimeService: DateTimeService
 ) {
 
   def toHateoas(summary: UserAnswersSummary): JsObject =
@@ -30,19 +30,19 @@ class UserAnswersSummaryService @Inject() (
       "eoriNumber"             -> summary.eoriNumber,
       "totalMovements"         -> summary.totalMovements,
       "totalMatchingMovements" -> summary.totalMatchingMovements,
-      "userAnswers" -> summary.userAnswers.map {
-        userAnswer =>
-          Json.obj(
-            "lrn" -> userAnswer.lrn,
-            "_links" -> Json.obj(
-              "self" -> Json.obj("href" -> controllers.routes.CacheController.get(userAnswer.lrn).url)
-            ),
-            "createdAt"     -> userAnswer.createdAt,
-            "lastUpdated"   -> userAnswer.lastUpdated,
-            "expiresInDays" -> dateTimeService.expiresInDays(userAnswer.createdAt),
-            "_id"           -> userAnswer.id,
-            "isSubmitted"   -> userAnswer.metadata.isSubmitted
-          )
+      "userAnswers" -> summary.userAnswers.map { userAnswer =>
+        Json.obj(
+          "lrn" -> userAnswer.lrn,
+          "_links" -> Json.obj(
+            "self" -> Json.obj("href" -> controllers.routes.CacheController.get(userAnswer.lrn).url)
+          ),
+          "createdAt"     -> userAnswer.createdAt,
+          "lastUpdated"   -> userAnswer.lastUpdated,
+          "expiresInDays" -> dateTimeService.expiresInDays(userAnswer.createdAt),
+          "_id"           -> userAnswer.id,
+          "isSubmitted"   -> userAnswer.metadata.isSubmitted
+        )
       }
     )
+
 }

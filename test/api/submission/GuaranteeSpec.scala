@@ -32,49 +32,49 @@ class GuaranteeSpec extends SpecBase {
         "one instance of guarantee types" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |  "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "1"
-               |          },
-               |          "otherReference" : "otherRefNo1",
-               |          "referenceNumber" : "refNo1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "A"
-               |          },
-               |          "otherReference" : "otherRefNo2",
-               |          "referenceNumber" : "refNo2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |  "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "1"
+                                            |          },
+                                            |          "otherReference" : "otherRefNo1",
+                                            |          "referenceNumber" : "refNo1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "A"
+                                            |          },
+                                            |          "otherReference" : "otherRefNo2",
+                                            |          "referenceNumber" : "refNo2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -117,73 +117,73 @@ class GuaranteeSpec extends SpecBase {
         "multiple instances of guarantee types with different other references" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "3"
-               |          },
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3_1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "3"
-               |          },
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3_2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "EUR"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "8"
-               |          },
-               |          "otherReference" : "8_1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "8"
-               |          },
-               |          "otherReference" : "8_2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "3"
+                                            |          },
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3_1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "3"
+                                            |          },
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3_2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "EUR"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "8"
+                                            |          },
+                                            |          "otherReference" : "8_1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "8"
+                                            |          },
+                                            |          "otherReference" : "8_2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -254,73 +254,73 @@ class GuaranteeSpec extends SpecBase {
         "multiple instances of guarantee types with same other references" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "3"
-               |          },
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "3"
-               |          },
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "EUR"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "8"
-               |          },
-               |          "otherReference" : "8",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "8"
-               |          },
-               |          "otherReference" : "8",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "3"
+                                            |          },
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "3"
+                                            |          },
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "EUR"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "8"
+                                            |          },
+                                            |          "otherReference" : "8",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "8"
+                                            |          },
+                                            |          "otherReference" : "8",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -377,59 +377,59 @@ class GuaranteeSpec extends SpecBase {
         "multiple instances of guarantee types with no other references" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "3"
-               |          },
-               |          "otherReferenceYesNo" : false
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "3"
-               |          },
-               |          "otherReferenceYesNo" : false
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "0"
-               |          },
-               |          "referenceNumber" : "0_1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {
-               |            "code": "0"
-               |          },
-               |          "referenceNumber" : "0_2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "3"
+                                            |          },
+                                            |          "otherReferenceYesNo" : false
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "3"
+                                            |          },
+                                            |          "otherReferenceYesNo" : false
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "0"
+                                            |          },
+                                            |          "referenceNumber" : "0_1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {
+                                            |            "code": "0"
+                                            |          },
+                                            |          "referenceNumber" : "0_2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -477,45 +477,45 @@ class GuaranteeSpec extends SpecBase {
         "one instance of guarantee types" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {"code" : "1"},
-               |          "otherReference" : "otherRefNo1",
-               |          "referenceNumber" : "refNo1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "A"},
-               |          "otherReference" : "otherRefNo2",
-               |          "referenceNumber" : "refNo2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "1"},
+                                            |          "otherReference" : "otherRefNo1",
+                                            |          "referenceNumber" : "refNo1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "A"},
+                                            |          "otherReference" : "otherRefNo2",
+                                            |          "referenceNumber" : "refNo2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -558,65 +558,65 @@ class GuaranteeSpec extends SpecBase {
         "multiple instances of guarantee types with different other references" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {"code" : "3"},
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3_1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "3"},
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3_2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "EUR"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "8"},
-               |          "otherReference" : "8_1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "8"},
-               |          "otherReference" : "8_2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "3"},
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3_1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "3"},
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3_2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "EUR"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "8"},
+                                            |          "otherReference" : "8_1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "8"},
+                                            |          "otherReference" : "8_2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -687,65 +687,65 @@ class GuaranteeSpec extends SpecBase {
         "multiple instances of guarantee types with same other references" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {"code" : "3"},
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "3"},
-               |          "otherReferenceYesNo" : true,
-               |          "otherReference" : "3",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "EUR"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "8"},
-               |          "otherReference" : "8",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "8"},
-               |          "otherReference" : "8",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "3"},
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "3"},
+                                            |          "otherReferenceYesNo" : true,
+                                            |          "otherReference" : "3",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "EUR"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "8"},
+                                            |          "otherReference" : "8",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "8"},
+                                            |          "otherReference" : "8",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -802,51 +802,51 @@ class GuaranteeSpec extends SpecBase {
         "multiple instances of guarantee types with no other references" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "guaranteeDetails" : {
-               |      "guaranteeDetails" : [
-               |        {
-               |          "guaranteeType" : {"code" : "3"},
-               |          "otherReferenceYesNo" : false
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "3"},
-               |          "otherReferenceYesNo" : false
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "0"},
-               |          "referenceNumber" : "0_1",
-               |          "accessCode" : "1234",
-               |          "liabilityAmount" : 1000,
-               |          "currency" : {
-               |            "currency" : "GBP",
-               |            "description" : "Sterling"
-               |          }
-               |        },
-               |        {
-               |          "guaranteeType" : {"code" : "0"},
-               |          "referenceNumber" : "0_2",
-               |          "accessCode" : "5678",
-               |          "liabilityAmount" : 2000,
-               |          "currency" : {
-               |            "currency" : "EUR",
-               |            "description" : "Euro"
-               |          }
-               |        }
-               |      ]
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "guaranteeDetails" : {
+                                            |      "guaranteeDetails" : [
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "3"},
+                                            |          "otherReferenceYesNo" : false
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "3"},
+                                            |          "otherReferenceYesNo" : false
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "0"},
+                                            |          "referenceNumber" : "0_1",
+                                            |          "accessCode" : "1234",
+                                            |          "liabilityAmount" : 1000,
+                                            |          "currency" : {
+                                            |            "currency" : "GBP",
+                                            |            "description" : "Sterling"
+                                            |          }
+                                            |        },
+                                            |        {
+                                            |          "guaranteeType" : {"code" : "0"},
+                                            |          "referenceNumber" : "0_2",
+                                            |          "accessCode" : "5678",
+                                            |          "liabilityAmount" : 2000,
+                                            |          "currency" : {
+                                            |            "currency" : "EUR",
+                                            |            "description" : "Euro"
+                                            |          }
+                                            |        }
+                                            |      ]
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -887,4 +887,5 @@ class GuaranteeSpec extends SpecBase {
       }
     }
   }
+
 }

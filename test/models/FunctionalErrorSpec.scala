@@ -124,18 +124,20 @@ class FunctionalErrorSpec extends SpecBase with ScalaCheckPropertyChecks with Ge
 
         val result = Json.toJson(functionalError)
 
-        val expectedResult = Json.parse("""
-                                          |{
-                                          |  "error" : "12",
-                                          |  "businessRuleId" : "BR20004",
-                                          |  "section" : "Trader details",
-                                          |  "invalidDataItem" : "/CC015C/HolderOfTheTransitProcedure/identificationNumber",
-                                          |  "invalidAnswer" : "GB635733627000"
-                                          |}
-                                          |""".stripMargin)
+        val expectedResult =
+          Json.parse("""
+                       |{
+                       |  "error" : "12",
+                       |  "businessRuleId" : "BR20004",
+                       |  "section" : "Trader details",
+                       |  "invalidDataItem" : "/CC015C/HolderOfTheTransitProcedure/identificationNumber",
+                       |  "invalidAnswer" : "GB635733627000"
+                       |}
+                       |""".stripMargin)
 
         result.shouldEqual(expectedResult)
       }
     }
   }
+
 }

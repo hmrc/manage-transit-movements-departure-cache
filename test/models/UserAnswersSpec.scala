@@ -51,23 +51,23 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
     "being passed between backend and frontend" should {
 
       val json: JsValue = Json.parse(s"""
-          |{
-          |  "_id" : "$uuid",
-          |  "lrn" : "$lrn",
-          |  "eoriNumber" : "$eoriNumber",
-          |  "data" : {},
-          |  "tasks" : {
-          |    "task1" : "completed",
-          |    "task2" : "in-progress",
-          |    "task3" : "not-started",
-          |    "task4" : "cannot-start-yet"
-          |  },
-          |  "createdAt" : "2022-09-05T15:58:44.188Z",
-          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-          |  "isSubmitted" : "notSubmitted",
-          |  "departureId": "$departureId"
-          |}
-          |""".stripMargin)
+                                        |{
+                                        |  "_id" : "$uuid",
+                                        |  "lrn" : "$lrn",
+                                        |  "eoriNumber" : "$eoriNumber",
+                                        |  "data" : {},
+                                        |  "tasks" : {
+                                        |    "task1" : "completed",
+                                        |    "task2" : "in-progress",
+                                        |    "task3" : "not-started",
+                                        |    "task4" : "cannot-start-yet"
+                                        |  },
+                                        |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                        |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                        |  "isSubmitted" : "notSubmitted",
+                                        |  "departureId": "$departureId"
+                                        |}
+                                        |""".stripMargin)
 
       "read correctly" in {
         val result = json.as[UserAnswers]
@@ -77,23 +77,23 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
       "default non existent isTransitional to true" in {
         Json
           .parse(s"""
-             |{
-             |  "_id" : "$uuid",
-             |  "lrn" : "$lrn",
-             |  "eoriNumber" : "$eoriNumber",
-             |  "data" : {},
-             |  "tasks" : {
-             |    "task1" : "completed",
-             |    "task2" : "in-progress",
-             |    "task3" : "not-started",
-             |    "task4" : "cannot-start-yet"
-             |  },
-             |  "createdAt" : "2022-09-05T15:58:44.188Z",
-             |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-             |  "isSubmitted" : "notSubmitted",
-             |  "departureId": "$departureId"
-             |}
-             |""".stripMargin)
+                    |{
+                    |  "_id" : "$uuid",
+                    |  "lrn" : "$lrn",
+                    |  "eoriNumber" : "$eoriNumber",
+                    |  "data" : {},
+                    |  "tasks" : {
+                    |    "task1" : "completed",
+                    |    "task2" : "in-progress",
+                    |    "task3" : "not-started",
+                    |    "task4" : "cannot-start-yet"
+                    |  },
+                    |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                    |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                    |  "isSubmitted" : "notSubmitted",
+                    |  "departureId": "$departureId"
+                    |}
+                    |""".stripMargin)
           .as[UserAnswers] shouldEqual userAnswers
       }
 
@@ -120,31 +120,31 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
           implicit val format: Format[UserAnswers] = UserAnswers.sensitiveFormat(sensitiveFormats)
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
-               |  "isSubmitted" : "notSubmitted",
-               |  "tasks" : {
-               |    "task1" : "completed",
-               |    "task2" : "in-progress",
-               |    "task3" : "not-started",
-               |    "task4" : "cannot-start-yet"
-               |  },
-               |  "createdAt" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662393524188"
-               |    }
-               |  },
-               |  "lastUpdated" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662546803472"
-               |    }
-               |  },
-               |  "departureId": "$departureId"
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "tasks" : {
+                                            |    "task1" : "completed",
+                                            |    "task2" : "in-progress",
+                                            |    "task3" : "not-started",
+                                            |    "task4" : "cannot-start-yet"
+                                            |  },
+                                            |  "createdAt" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662393524188"
+                                            |    }
+                                            |  },
+                                            |  "lastUpdated" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662546803472"
+                                            |    }
+                                            |  },
+                                            |  "departureId": "$departureId"
+                                            |}
+                                            |""".stripMargin)
 
           "read correctly" when {
             "data is empty" in {
@@ -153,7 +153,8 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
             }
 
             "items and guarantee details at old path" in {
-              val json: JsValue = Json.parse(s"""
+              val json: JsValue = Json.parse(
+                s"""
                    |{
                    |  "_id" : "$uuid",
                    |  "lrn" : "$lrn",
@@ -179,42 +180,44 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
                    |  "departureId": "$departureId",
                    |  "isTransitional": true
                    |}
-                   |""".stripMargin)
+                   |""".stripMargin
+              )
 
               val result = json.as[UserAnswers]
 
               val expectedData = Json.parse("""
-                  |{
-                  |  "items" : {
-                  |    "addAnotherItem" : false,
-                  |    "items" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  },
-                  |  "guaranteeDetails" : {
-                  |    "addAnotherGuarantee" : true,
-                  |    "guaranteeDetails" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                                              |{
+                                              |  "items" : {
+                                              |    "addAnotherItem" : false,
+                                              |    "items" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  },
+                                              |  "guaranteeDetails" : {
+                                              |    "addAnotherGuarantee" : true,
+                                              |    "guaranteeDetails" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  }
+                                              |}
+                                              |""".stripMargin)
 
               result.metadata.data shouldEqual expectedData
             }
 
             "items and guarantee details at new path" in {
-              val json: JsValue = Json.parse(s"""
+              val json: JsValue = Json.parse(
+                s"""
                    |{
                    |  "_id" : "$uuid",
                    |  "lrn" : "$lrn",
@@ -240,36 +243,37 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
                    |  "departureId": "$departureId",
                    |  "isTransitional": true
                    |}
-                   |""".stripMargin)
+                   |""".stripMargin
+              )
 
               val result = json.as[UserAnswers]
 
               val expectedData = Json.parse("""
-                  |{
-                  |  "items" : {
-                  |    "addAnotherItem" : false,
-                  |    "items" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  },
-                  |  "guaranteeDetails" : {
-                  |    "addAnotherGuarantee" : true,
-                  |    "guaranteeDetails" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                                              |{
+                                              |  "items" : {
+                                              |    "addAnotherItem" : false,
+                                              |    "items" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  },
+                                              |  "guaranteeDetails" : {
+                                              |    "addAnotherGuarantee" : true,
+                                              |    "guaranteeDetails" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  }
+                                              |}
+                                              |""".stripMargin)
 
               result.metadata.data shouldEqual expectedData
             }
@@ -292,31 +296,31 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
           implicit val format: Format[UserAnswers] = UserAnswers.sensitiveFormat(sensitiveFormats)
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "data" : {},
-               |  "isSubmitted" : "notSubmitted",
-               |  "tasks" : {
-               |    "task1" : "completed",
-               |    "task2" : "in-progress",
-               |    "task3" : "not-started",
-               |    "task4" : "cannot-start-yet"
-               |  },
-               |  "createdAt" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662393524188"
-               |    }
-               |  },
-               |  "lastUpdated" : {
-               |    "$$date" : {
-               |      "$$numberLong" : "1662546803472"
-               |    }
-               |  },
-               |  "departureId": "$departureId"
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "data" : {},
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "tasks" : {
+                                            |    "task1" : "completed",
+                                            |    "task2" : "in-progress",
+                                            |    "task3" : "not-started",
+                                            |    "task4" : "cannot-start-yet"
+                                            |  },
+                                            |  "createdAt" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662393524188"
+                                            |    }
+                                            |  },
+                                            |  "lastUpdated" : {
+                                            |    "$$date" : {
+                                            |      "$$numberLong" : "1662546803472"
+                                            |    }
+                                            |  },
+                                            |  "departureId": "$departureId"
+                                            |}
+                                            |""".stripMargin)
 
           "read correctly" when {
             "data is empty" in {
@@ -326,80 +330,80 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
 
             "items and guarantee details at old path" in {
               val json: JsValue = Json.parse(s"""
-                   |{
-                   |  "_id" : "$uuid",
-                   |  "lrn" : "$lrn",
-                   |  "eoriNumber" : "$eoriNumber",
-                   |  "data" : {
-                   |    "addAnotherItem" : false,
-                   |    "items" : [
-                   |      {
-                   |        "foo" : "bar"
-                   |      },
-                   |      {
-                   |        "bar" : "baz"
-                   |      }
-                   |    ],
-                   |    "addAnotherGuarantee" : true,
-                   |    "guaranteeDetails" : [
-                   |      {
-                   |        "foo" : "bar"
-                   |      },
-                   |      {
-                   |        "bar" : "baz"
-                   |      }
-                   |    ]
-                   |  },
-                   |  "isSubmitted" : "notSubmitted",
-                   |  "tasks" : {
-                   |    ".items" : "completed",
-                   |    ".addAnotherItem" : "completed",
-                   |    ".guaranteeDetails" : "completed",
-                   |    ".addAnotherGuarantee" : "completed"
-                   |  },
-                   |  "createdAt" : {
-                   |    "$$date" : {
-                   |      "$$numberLong" : "1662393524188"
-                   |    }
-                   |  },
-                   |  "lastUpdated" : {
-                   |    "$$date" : {
-                   |      "$$numberLong" : "1662546803472"
-                   |    }
-                   |  },
-                   |  "departureId": "$departureId",
-                   |  "isTransitional": true
-                   |}
-                   |""".stripMargin)
+                                                |{
+                                                |  "_id" : "$uuid",
+                                                |  "lrn" : "$lrn",
+                                                |  "eoriNumber" : "$eoriNumber",
+                                                |  "data" : {
+                                                |    "addAnotherItem" : false,
+                                                |    "items" : [
+                                                |      {
+                                                |        "foo" : "bar"
+                                                |      },
+                                                |      {
+                                                |        "bar" : "baz"
+                                                |      }
+                                                |    ],
+                                                |    "addAnotherGuarantee" : true,
+                                                |    "guaranteeDetails" : [
+                                                |      {
+                                                |        "foo" : "bar"
+                                                |      },
+                                                |      {
+                                                |        "bar" : "baz"
+                                                |      }
+                                                |    ]
+                                                |  },
+                                                |  "isSubmitted" : "notSubmitted",
+                                                |  "tasks" : {
+                                                |    ".items" : "completed",
+                                                |    ".addAnotherItem" : "completed",
+                                                |    ".guaranteeDetails" : "completed",
+                                                |    ".addAnotherGuarantee" : "completed"
+                                                |  },
+                                                |  "createdAt" : {
+                                                |    "$$date" : {
+                                                |      "$$numberLong" : "1662393524188"
+                                                |    }
+                                                |  },
+                                                |  "lastUpdated" : {
+                                                |    "$$date" : {
+                                                |      "$$numberLong" : "1662546803472"
+                                                |    }
+                                                |  },
+                                                |  "departureId": "$departureId",
+                                                |  "isTransitional": true
+                                                |}
+                                                |""".stripMargin)
 
               val result = json.as[UserAnswers]
 
               val expectedData = Json.parse("""
-                  |{
-                  |  "items" : {
-                  |    "addAnotherItem" : false,
-                  |    "items" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  },
-                  |  "guaranteeDetails" : {
-                  |    "addAnotherGuarantee" : true,
-                  |    "guaranteeDetails" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                                              |{
+                                              |  "items" : {
+                                              |    "addAnotherItem" : false,
+                                              |    "items" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  },
+                                              |  "guaranteeDetails" : {
+                                              |    "addAnotherGuarantee" : true,
+                                              |    "guaranteeDetails" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  }
+                                              |}
+                                              |""".stripMargin)
 
               result.metadata.data shouldEqual expectedData
 
@@ -411,84 +415,84 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
 
             "items and guarantee details at new path" in {
               val json: JsValue = Json.parse(s"""
-                   |{
-                   |  "_id" : "$uuid",
-                   |  "lrn" : "$lrn",
-                   |  "eoriNumber" : "$eoriNumber",
-                   |  "data" : {
-                   |    "items" : {
-                   |      "addAnotherItem" : false,
-                   |      "items" : [
-                   |        {
-                   |          "foo" : "bar"
-                   |        },
-                   |        {
-                   |          "bar" : "baz"
-                   |        }
-                   |      ]
-                   |    },
-                   |    "guaranteeDetails" : {
-                   |      "addAnotherGuarantee" : true,
-                   |      "guaranteeDetails" : [
-                   |        {
-                   |          "foo" : "bar"
-                   |        },
-                   |        {
-                   |          "bar" : "baz"
-                   |        }
-                   |      ]
-                   |    }
-                   |  },
-                   |  "isSubmitted" : "notSubmitted",
-                   |  "tasks" : {
-                   |    "task1" : "completed",
-                   |    "task2" : "in-progress",
-                   |    "task3" : "not-started",
-                   |    "task4" : "cannot-start-yet"
-                   |  },
-                   |  "createdAt" : {
-                   |    "$$date" : {
-                   |      "$$numberLong" : "1662393524188"
-                   |    }
-                   |  },
-                   |  "lastUpdated" : {
-                   |    "$$date" : {
-                   |      "$$numberLong" : "1662546803472"
-                   |    }
-                   |  },
-                   |  "departureId": "$departureId",
-                   |  "isTransitional": true
-                   |}
-                   |""".stripMargin)
+                                                |{
+                                                |  "_id" : "$uuid",
+                                                |  "lrn" : "$lrn",
+                                                |  "eoriNumber" : "$eoriNumber",
+                                                |  "data" : {
+                                                |    "items" : {
+                                                |      "addAnotherItem" : false,
+                                                |      "items" : [
+                                                |        {
+                                                |          "foo" : "bar"
+                                                |        },
+                                                |        {
+                                                |          "bar" : "baz"
+                                                |        }
+                                                |      ]
+                                                |    },
+                                                |    "guaranteeDetails" : {
+                                                |      "addAnotherGuarantee" : true,
+                                                |      "guaranteeDetails" : [
+                                                |        {
+                                                |          "foo" : "bar"
+                                                |        },
+                                                |        {
+                                                |          "bar" : "baz"
+                                                |        }
+                                                |      ]
+                                                |    }
+                                                |  },
+                                                |  "isSubmitted" : "notSubmitted",
+                                                |  "tasks" : {
+                                                |    "task1" : "completed",
+                                                |    "task2" : "in-progress",
+                                                |    "task3" : "not-started",
+                                                |    "task4" : "cannot-start-yet"
+                                                |  },
+                                                |  "createdAt" : {
+                                                |    "$$date" : {
+                                                |      "$$numberLong" : "1662393524188"
+                                                |    }
+                                                |  },
+                                                |  "lastUpdated" : {
+                                                |    "$$date" : {
+                                                |      "$$numberLong" : "1662546803472"
+                                                |    }
+                                                |  },
+                                                |  "departureId": "$departureId",
+                                                |  "isTransitional": true
+                                                |}
+                                                |""".stripMargin)
 
               val result = json.as[UserAnswers]
 
               val expectedData = Json.parse("""
-                  |{
-                  |  "items" : {
-                  |    "addAnotherItem" : false,
-                  |    "items" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  },
-                  |  "guaranteeDetails" : {
-                  |    "addAnotherGuarantee" : true,
-                  |    "guaranteeDetails" : [
-                  |      {
-                  |        "foo" : "bar"
-                  |      },
-                  |      {
-                  |        "bar" : "baz"
-                  |      }
-                  |    ]
-                  |  }
-                  |}
-                  |""".stripMargin)
+                                              |{
+                                              |  "items" : {
+                                              |    "addAnotherItem" : false,
+                                              |    "items" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  },
+                                              |  "guaranteeDetails" : {
+                                              |    "addAnotherGuarantee" : true,
+                                              |    "guaranteeDetails" : [
+                                              |      {
+                                              |        "foo" : "bar"
+                                              |      },
+                                              |      {
+                                              |        "bar" : "baz"
+                                              |      }
+                                              |    ]
+                                              |  }
+                                              |}
+                                              |""".stripMargin)
 
               result.metadata.data shouldEqual expectedData
             }
@@ -502,4 +506,5 @@ class UserAnswersSpec extends SpecBase with AppWithDefaultMockFixtures with Scal
       }
     }
   }
+
 }

@@ -32,40 +32,40 @@ class HolderOfTheTransitProcedureSpec extends SpecBase {
         "there is an eori and a contact person" in {
 
           val json: JsValue = Json.parse(s"""
-              |{
-              |  "_id" : "$uuid",
-              |  "lrn" : "$lrn",
-              |  "eoriNumber" : "$eoriNumber",
-              |  "isSubmitted" : "notSubmitted",
-              |  "data" : {
-              |    "traderDetails" : {
-              |      "holderOfTransit" : {
-              |        "eoriYesNo" : true,
-              |        "eori" : "GB123456789000",
-              |        "name" : "John Doe",
-              |        "country" : {
-              |          "code" : "GB",
-              |          "description" : "United Kingdom"
-              |        },
-              |        "address" : {
-              |          "numberAndStreet" : "21 Test Lane",
-              |          "city" : "Newcastle upon Tyne",
-              |          "postalCode" : "NE1 1NE"
-              |        },
-              |        "addContact" : true,
-              |        "contact" : {
-              |          "name" : "Joe Bloggs",
-              |          "telephoneNumber" : "+44 808 157 0192"
-              |        }
-              |      }
-              |    }
-              |  },
-              |  "tasks" : {},
-              |  "createdAt" : "2022-09-05T15:58:44.188Z",
-              |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-              |  "isTransitional": false
-              |}
-              |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "traderDetails" : {
+                                            |      "holderOfTransit" : {
+                                            |        "eoriYesNo" : true,
+                                            |        "eori" : "GB123456789000",
+                                            |        "name" : "John Doe",
+                                            |        "country" : {
+                                            |          "code" : "GB",
+                                            |          "description" : "United Kingdom"
+                                            |        },
+                                            |        "address" : {
+                                            |          "numberAndStreet" : "21 Test Lane",
+                                            |          "city" : "Newcastle upon Tyne",
+                                            |          "postalCode" : "NE1 1NE"
+                                            |        },
+                                            |        "addContact" : true,
+                                            |        "contact" : {
+                                            |          "name" : "Joe Bloggs",
+                                            |          "telephoneNumber" : "+44 808 157 0192"
+                                            |        }
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -98,31 +98,31 @@ class HolderOfTheTransitProcedureSpec extends SpecBase {
         "there is a TIR id, no address and not a contact person" in {
 
           val json: JsValue = Json.parse(s"""
-              |{
-              |  "_id" : "$uuid",
-              |  "lrn" : "$lrn",
-              |  "eoriNumber" : "$eoriNumber",
-              |  "isSubmitted" : "notSubmitted",
-              |  "data" : {
-              |    "traderDetails" : {
-              |      "holderOfTransit" : {
-              |        "tirIdentificationYesNo" : true,
-              |        "tirIdentification" : "AAA/999/99999",
-              |        "name" : "John Doe",
-              |        "country" : {
-              |          "code" : "GB",
-              |          "description" : "United Kingdom"
-              |        },
-              |        "addContact" : false
-              |      }
-              |    }
-              |  },
-              |  "tasks" : {},
-              |  "createdAt" : "2022-09-05T15:58:44.188Z",
-              |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-              |  "isTransitional": false
-              |}
-              |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "traderDetails" : {
+                                            |      "holderOfTransit" : {
+                                            |        "tirIdentificationYesNo" : true,
+                                            |        "tirIdentification" : "AAA/999/99999",
+                                            |        "name" : "John Doe",
+                                            |        "country" : {
+                                            |          "code" : "GB",
+                                            |          "description" : "United Kingdom"
+                                            |        },
+                                            |        "addContact" : false
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -145,20 +145,20 @@ class HolderOfTheTransitProcedureSpec extends SpecBase {
         "there is no holder of transit" in {
 
           val json: JsValue = Json.parse(s"""
-              |{
-              |  "_id" : "$uuid",
-              |  "lrn" : "$lrn",
-              |  "eoriNumber" : "$eoriNumber",
-              |  "isSubmitted" : "notSubmitted",
-              |  "data" : {
-              |    "traderDetails" : {}
-              |  },
-              |  "tasks" : {},
-              |  "createdAt" : "2022-09-05T15:58:44.188Z",
-              |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-              |  "isTransitional": false
-              |}
-              |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "traderDetails" : {}
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -167,4 +167,5 @@ class HolderOfTheTransitProcedureSpec extends SpecBase {
       }
     }
   }
+
 }

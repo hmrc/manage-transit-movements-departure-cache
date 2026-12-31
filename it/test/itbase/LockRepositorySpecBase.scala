@@ -24,4 +24,5 @@ trait LockRepositorySpecBase extends RepositorySpecBase with DefaultPlayMongoRep
 
   override protected val repository: LockRepository =
     app.injector.instanceOf[LockRepository]
+
 }

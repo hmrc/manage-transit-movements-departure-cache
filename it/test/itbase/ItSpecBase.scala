@@ -27,7 +27,13 @@ import play.api.inject.bind
 import play.api.inject.guice.GuiceApplicationBuilder
 import uk.gov.hmrc.http.HeaderCarrier
 
-trait ItSpecBase extends AnyWordSpec with Matchers with ScalaFutures with OptionValues with GuiceOneServerPerSuite with IntegrationPatience {
+trait ItSpecBase
+    extends AnyWordSpec
+    with Matchers
+    with ScalaFutures
+    with OptionValues
+    with GuiceOneServerPerSuite
+    with IntegrationPatience {
 
   val departureId = "departureId123"
 
@@ -40,7 +46,8 @@ trait ItSpecBase extends AnyWordSpec with Matchers with ScalaFutures with Option
         bind[AuthenticateActionProvider].toInstance(new FakeAuthenticateActionProvider("eori"))
       )
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     guiceApplicationBuilder()
       .build()
+
 }

@@ -29,4 +29,5 @@ class MessageIdentificationServiceSpec extends SpecBase {
       result.matches("^[a-zA-Z0-9]*$") shouldEqual true
     }
   }
+
 }

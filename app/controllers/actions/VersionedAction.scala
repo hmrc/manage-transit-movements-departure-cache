@@ -25,11 +25,13 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.util.{Failure, Success}
 
-class VersionedAction @Inject() (implicit val executionContext: ExecutionContext) extends ActionRefiner[AuthenticatedRequest, VersionedRequest] {
+class VersionedAction @Inject() (implicit val executionContext: ExecutionContext)
+    extends ActionRefiner[AuthenticatedRequest, VersionedRequest] {
 
   override protected def refine[A](request: AuthenticatedRequest[A]): Future[Either[Result, VersionedRequest[A]]] =
     Phase(request.headers.get("API-Version")) match {
       case Success(version)   => Future.successful(Right(VersionedRequest(request, version)))
       case Failure(exception) => Future.successful(Left(BadRequest(exception.getMessage)))
     }
+
 }

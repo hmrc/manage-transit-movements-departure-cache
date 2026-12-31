@@ -42,6 +42,7 @@ class AuthenticateActionProviderSpec extends SpecBase with AppWithDefaultMockFix
 
     def action(request: Request[?]): Future[Either[Result, AuthenticatedRequest[?]]] =
       refine(request)
+
   }
 
   private val enrolmentKey           = "HMRC-CTC-ORG"
@@ -86,10 +87,7 @@ class AuthenticateActionProviderSpec extends SpecBase with AppWithDefaultMockFix
 
         val request = fakeRequest
 
-        whenReady(harness.action(request)) {
-          result =>
-            result.value shouldEqual AuthenticatedRequest(request, eoriNumber)
-        }
+        whenReady(harness.action(request))(result => result.value shouldEqual AuthenticatedRequest(request, eoriNumber))
       }
     }
 
@@ -105,10 +103,7 @@ class AuthenticateActionProviderSpec extends SpecBase with AppWithDefaultMockFix
 
         val request = fakeRequest
 
-        whenReady(harness.action(request)) {
-          result =>
-            status(Future.successful(result.left.value)) shouldEqual FORBIDDEN
-        }
+        whenReady(harness.action(request))(result => status(Future.successful(result.left.value)) shouldEqual FORBIDDEN)
       }
     }
 
@@ -124,11 +119,11 @@ class AuthenticateActionProviderSpec extends SpecBase with AppWithDefaultMockFix
 
         val request = fakeRequest
 
-        whenReady(harness.action(request)) {
-          result =>
-            status(Future.successful(result.left.value)) shouldEqual UNAUTHORIZED
+        whenReady(harness.action(request)) { result =>
+          status(Future.successful(result.left.value)) shouldEqual UNAUTHORIZED
         }
       }
     }
   }
+
 }

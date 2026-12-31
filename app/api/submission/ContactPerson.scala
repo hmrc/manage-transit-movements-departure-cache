@@ -18,18 +18,16 @@ package api.submission
 
 import generated.*
 import play.api.libs.functional.syntax._
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 object contactPerson {
 
   val name: String            = "name"
   val telephoneNumber: String = "telephoneNumber"
 
-  def reads[T](apply: (String, String, Option[String]) => T): Reads[T] = (
-    (__ \ name).read[String] and
-      (__ \ telephoneNumber).read[String] and
-      Reads.pure[Option[String]](None)
-  )(apply)
+  def reads[T](apply: (String, String, Option[String]) => T): Reads[T] =
+    (__ \ name).read[String].and((__ \ telephoneNumber).read[String]).and(Reads.pure[Option[String]](None))(apply)
+
 }
 
 object contactPersonType03 {
@@ -38,17 +36,17 @@ object contactPersonType03 {
   implicit val reads: Reads[ContactPersonType03] =
     contactPerson.reads(ContactPersonType03.apply)
 
-  implicit val optionalReads: Reads[Option[ContactPersonType03]] = (
-    (__ \ name).readNullable[String] and
-      (__ \ telephoneNumber).readNullable[String]
-  ).tupled.map {
-    case (Some(name), Some(phoneNumber)) => Some(ContactPersonType03(name, phoneNumber, None))
-    case _                               => None
-  }
+  implicit val optionalReads: Reads[Option[ContactPersonType03]] =
+    (__ \ name).readNullable[String].and((__ \ telephoneNumber).readNullable[String]).tupled.map {
+      case (Some(name), Some(phoneNumber)) => Some(ContactPersonType03(name, phoneNumber, None))
+      case _                               => None
+    }
+
 }
 
 object contactPersonType01 {
 
   implicit val reads: Reads[ContactPersonType01] =
     contactPerson.reads(ContactPersonType01.apply)
+
 }

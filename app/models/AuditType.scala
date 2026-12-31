@@ -24,6 +24,6 @@ object AuditType {
 
   case object DepartureDraftStarted extends AuditType("DepartureDraftStarted")
   case object DepartureDraftDeleted extends AuditType("DepartureDraftDeleted")
-  case object DeclarationData extends AuditType("DeclarationData")
-  case object DeclarationAmendment extends AuditType("DeclarationAmendment")
+  case object DeclarationData       extends AuditType("DeclarationData")
+  case object DeclarationAmendment  extends AuditType("DeclarationAmendment")
 }

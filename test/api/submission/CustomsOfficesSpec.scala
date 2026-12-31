@@ -31,34 +31,34 @@ class CustomsOfficesSpec extends SpecBase {
       "transformOfficeOfDeparture is called" in {
 
         val json: JsValue = Json.parse(s"""
-            |{
-            |  "_id" : "$uuid",
-            |  "lrn" : "$lrn",
-            |  "eoriNumber" : "$eoriNumber",
-            |  "isSubmitted" : "notSubmitted",
-            |  "data" : {
-            |    "preTaskList" : {
-            |      "officeOfDeparture" : {
-            |        "id" : "GB000011",
-            |        "name" : "Birmingham Airport",
-            |        "phoneNumber" : "+44 (0)121 781 7850"
-            |      },
-            |      "procedureType" : "normal",
-            |      "declarationType" : {
-            |        "code" : "T1"
-            |      },
-            |      "securityDetailsType" : {
-            |        "code" : "0"
-            |      },
-            |      "detailsConfirmed" : true
-            |    }
-            |  },
-            |  "tasks" : {},
-            |  "createdAt" : "2022-09-05T15:58:44.188Z",
-            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-            |  "isTransitional": false
-            |}
-            |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$uuid",
+                                          |  "lrn" : "$lrn",
+                                          |  "eoriNumber" : "$eoriNumber",
+                                          |  "isSubmitted" : "notSubmitted",
+                                          |  "data" : {
+                                          |    "preTaskList" : {
+                                          |      "officeOfDeparture" : {
+                                          |        "id" : "GB000011",
+                                          |        "name" : "Birmingham Airport",
+                                          |        "phoneNumber" : "+44 (0)121 781 7850"
+                                          |      },
+                                          |      "procedureType" : "normal",
+                                          |      "declarationType" : {
+                                          |        "code" : "T1"
+                                          |      },
+                                          |      "securityDetailsType" : {
+                                          |        "code" : "0"
+                                          |      },
+                                          |      "detailsConfirmed" : true
+                                          |    }
+                                          |  },
+                                          |  "tasks" : {},
+                                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                          |  "isTransitional": false
+                                          |}
+                                          |""".stripMargin)
 
         val uA: UserAnswers = json.as[UserAnswers]
 
@@ -72,32 +72,32 @@ class CustomsOfficesSpec extends SpecBase {
       "transformOfficeOfDestination is called" in {
 
         val json: JsValue = Json.parse(s"""
-            |{
-            |  "_id" : "$uuid",
-            |  "lrn" : "$lrn",
-            |  "eoriNumber" : "$eoriNumber",
-            |  "isSubmitted" : "notSubmitted",
-            |  "data" : {
-            |    "routeDetails" : {
-            |      "routing" : {
-            |        "countryOfDestination" : {
-            |          "code" : "IT",
-            |          "description" : "Italy"
-            |        },
-            |        "officeOfDestination" : {
-            |          "id" : "IT018101",
-            |          "name" : "Aeroporto Bari - Palese",
-            |          "phoneNumber" : "0039 0805316196"
-            |        }
-            |      }
-            |    }
-            |  },
-            |  "tasks" : {},
-            |  "createdAt" : "2022-09-05T15:58:44.188Z",
-            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-            |  "isTransitional": false
-            |}
-            |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$uuid",
+                                          |  "lrn" : "$lrn",
+                                          |  "eoriNumber" : "$eoriNumber",
+                                          |  "isSubmitted" : "notSubmitted",
+                                          |  "data" : {
+                                          |    "routeDetails" : {
+                                          |      "routing" : {
+                                          |        "countryOfDestination" : {
+                                          |          "code" : "IT",
+                                          |          "description" : "Italy"
+                                          |        },
+                                          |        "officeOfDestination" : {
+                                          |          "id" : "IT018101",
+                                          |          "name" : "Aeroporto Bari - Palese",
+                                          |          "phoneNumber" : "0039 0805316196"
+                                          |        }
+                                          |      }
+                                          |    }
+                                          |  },
+                                          |  "tasks" : {},
+                                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                          |  "isTransitional": false
+                                          |}
+                                          |""".stripMargin)
 
         val uA: UserAnswers = json.as[UserAnswers]
 
@@ -111,50 +111,50 @@ class CustomsOfficesSpec extends SpecBase {
       "transformOfficeOfTransit is called" in {
 
         val json: JsValue = Json.parse(s"""
-            |{
-            |  "_id" : "$uuid",
-            |  "lrn" : "$lrn",
-            |  "eoriNumber" : "$eoriNumber",
-            |  "isSubmitted" : "notSubmitted",
-            |  "data" : {
-            |    "routeDetails" : {
-            |      "transit" : {
-            |        "officesOfTransit" : [
-            |          {
-            |            "officeOfTransitCountry" : {
-            |              "code" : "IT",
-            |              "description" : "Italy"
-            |            },
-            |            "officeOfTransit" : {
-            |              "id" : "IT057101",
-            |              "name" : "AEROPORTO A. VESPUCCI",
-            |              "phoneNumber" : "0039 0553061629"
-            |            },
-            |            "addOfficeOfTransitETAYesNo" : true,
-            |            "arrivalDateTime" : "2023-02-23T08:45:00"
-            |          },
-            |          {
-            |            "officeOfTransitCountry" : {
-            |              "code" : "AT",
-            |              "description" : "Austria"
-            |            },
-            |            "officeOfTransit" : {
-            |              "id" : "AT330400",
-            |              "name" : "Flughafen Wien Cargo Center Nord",
-            |              "phoneNumber" : "+43 50 233 563"
-            |            },
-            |            "addOfficeOfTransitETAYesNo" : false
-            |          }
-            |        ]
-            |      }
-            |    }
-            |  },
-            |  "tasks" : {},
-            |  "createdAt" : "2022-09-05T15:58:44.188Z",
-            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-            |  "isTransitional": false
-            |}
-            |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$uuid",
+                                          |  "lrn" : "$lrn",
+                                          |  "eoriNumber" : "$eoriNumber",
+                                          |  "isSubmitted" : "notSubmitted",
+                                          |  "data" : {
+                                          |    "routeDetails" : {
+                                          |      "transit" : {
+                                          |        "officesOfTransit" : [
+                                          |          {
+                                          |            "officeOfTransitCountry" : {
+                                          |              "code" : "IT",
+                                          |              "description" : "Italy"
+                                          |            },
+                                          |            "officeOfTransit" : {
+                                          |              "id" : "IT057101",
+                                          |              "name" : "AEROPORTO A. VESPUCCI",
+                                          |              "phoneNumber" : "0039 0553061629"
+                                          |            },
+                                          |            "addOfficeOfTransitETAYesNo" : true,
+                                          |            "arrivalDateTime" : "2023-02-23T08:45:00"
+                                          |          },
+                                          |          {
+                                          |            "officeOfTransitCountry" : {
+                                          |              "code" : "AT",
+                                          |              "description" : "Austria"
+                                          |            },
+                                          |            "officeOfTransit" : {
+                                          |              "id" : "AT330400",
+                                          |              "name" : "Flughafen Wien Cargo Center Nord",
+                                          |              "phoneNumber" : "+43 50 233 563"
+                                          |            },
+                                          |            "addOfficeOfTransitETAYesNo" : false
+                                          |          }
+                                          |        ]
+                                          |      }
+                                          |    }
+                                          |  },
+                                          |  "tasks" : {},
+                                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                          |  "isTransitional": false
+                                          |}
+                                          |""".stripMargin)
 
         val uA: UserAnswers = json.as[UserAnswers]
 
@@ -179,47 +179,47 @@ class CustomsOfficesSpec extends SpecBase {
       "transformOfficeOfExit is called" in {
 
         val json: JsValue = Json.parse(s"""
-            |{
-            |  "_id" : "$uuid",
-            |  "lrn" : "$lrn",
-            |  "eoriNumber" : "$eoriNumber",
-            |  "isSubmitted" : "notSubmitted",
-            |  "data" : {
-            |    "routeDetails" : {
-            |      "exit" : {
-            |        "officesOfExit" : [
-            |          {
-            |            "officeOfExitCountry" : {
-            |              "code" : "IT",
-            |              "description" : "Italy"
-            |            },
-            |            "officeOfExit" : {
-            |              "id" : "IT057101",
-            |              "name" : "AEROPORTO A. VESPUCCI",
-            |              "phoneNumber" : "0039 0553061629"
-            |            }
-            |          },
-            |          {
-            |            "officeOfExitCountry" : {
-            |              "code" : "AT",
-            |              "description" : "Austria"
-            |            },
-            |            "officeOfExit" : {
-            |              "id" : "AT330400",
-            |              "name" : "Flughafen Wien Cargo Center Nord",
-            |              "phoneNumber" : "+43 50 233 563"
-            |            }
-            |          }
-            |        ]
-            |      }
-            |    }
-            |  },
-            |  "tasks" : {},
-            |  "createdAt" : "2022-09-05T15:58:44.188Z",
-            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-            |  "isTransitional": false
-            |}
-            |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$uuid",
+                                          |  "lrn" : "$lrn",
+                                          |  "eoriNumber" : "$eoriNumber",
+                                          |  "isSubmitted" : "notSubmitted",
+                                          |  "data" : {
+                                          |    "routeDetails" : {
+                                          |      "exit" : {
+                                          |        "officesOfExit" : [
+                                          |          {
+                                          |            "officeOfExitCountry" : {
+                                          |              "code" : "IT",
+                                          |              "description" : "Italy"
+                                          |            },
+                                          |            "officeOfExit" : {
+                                          |              "id" : "IT057101",
+                                          |              "name" : "AEROPORTO A. VESPUCCI",
+                                          |              "phoneNumber" : "0039 0553061629"
+                                          |            }
+                                          |          },
+                                          |          {
+                                          |            "officeOfExitCountry" : {
+                                          |              "code" : "AT",
+                                          |              "description" : "Austria"
+                                          |            },
+                                          |            "officeOfExit" : {
+                                          |              "id" : "AT330400",
+                                          |              "name" : "Flughafen Wien Cargo Center Nord",
+                                          |              "phoneNumber" : "+43 50 233 563"
+                                          |            }
+                                          |          }
+                                          |        ]
+                                          |      }
+                                          |    }
+                                          |  },
+                                          |  "tasks" : {},
+                                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                          |  "isTransitional": false
+                                          |}
+                                          |""".stripMargin)
 
         val uA: UserAnswers = json.as[UserAnswers]
 
@@ -240,4 +240,5 @@ class CustomsOfficesSpec extends SpecBase {
       }
     }
   }
+
 }

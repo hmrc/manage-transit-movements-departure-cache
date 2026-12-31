@@ -74,4 +74,5 @@ class SessionControllerSpec extends RepositorySpecBase with CleanMongoCollection
       }
     }
   }
+
 }

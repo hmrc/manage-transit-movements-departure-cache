@@ -26,14 +26,16 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ApiService @Inject() (
-  apiConnector: ApiConnector,
-  declaration: Declaration
+    apiConnector: ApiConnector,
+    declaration: Declaration
 )(implicit ec: ExecutionContext) {
 
   def submitDeclaration(userAnswers: UserAnswers, version: Phase)(implicit hc: HeaderCarrier): Future[HttpResponse] =
     apiConnector.submitDeclaration(declaration.transform(userAnswers, MovementReferenceNumber.Empty, version), version)
 
-  def submitAmendment(userAnswers: UserAnswers, departureId: String, version: Phase)(implicit hc: HeaderCarrier): Future[HttpResponse] =
+  def submitAmendment(userAnswers: UserAnswers, departureId: String, version: Phase)(
+      implicit hc: HeaderCarrier
+  ): Future[HttpResponse] =
     for {
       mrn <- apiConnector.getMRN(departureId, version)
       payload = declaration.transform(userAnswers, mrn, version)
@@ -42,8 +44,7 @@ class ApiService @Inject() (
 
   def get(lrn: String, version: Phase)(implicit hc: HeaderCarrier): Future[Option[Messages]] =
     apiConnector.getDeparture(lrn, version).flatMap {
-      _.traverse {
-        departure => apiConnector.getMessages(departure.id, version)
-      }
+      _.traverse(departure => apiConnector.getMessages(departure.id, version))
     }
+
 }

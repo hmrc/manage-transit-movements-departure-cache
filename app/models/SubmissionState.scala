@@ -54,11 +54,11 @@ object SubmissionState {
     case x                                         => JsError(s"Could not read $x as SubmissionState")
   }
 
-  implicit val writes: Writes[SubmissionState] = Writes {
-    state => JsString(state.asString)
-  }
+  implicit val writes: Writes[SubmissionState] = Writes(state => JsString(state.asString))
 
-  implicit def queryStringBindable(implicit stringBinder: QueryStringBindable[String]): QueryStringBindable[SubmissionState] =
+  implicit def queryStringBindable(
+      implicit stringBinder: QueryStringBindable[String]
+  ): QueryStringBindable[SubmissionState] =
     new QueryStringBindable[SubmissionState] {
 
       override def bind(key: String, params: Map[String, Seq[String]]): Option[Either[String, SubmissionState]] =

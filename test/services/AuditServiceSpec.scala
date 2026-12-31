@@ -38,13 +38,17 @@ class AuditServiceSpec extends SpecBase {
         service.audit(DeclarationData, userAnswers)
 
         val expectedDetail = Json.parse(s"""
-            |{
-            |  "channel" : "web",
-            |  "detail" : ${Json.toJson(userAnswers)}
-            |}
-            |""".stripMargin)
+                                           |{
+                                           |  "channel" : "web",
+                                           |  "detail" : ${Json.toJson(userAnswers)}
+                                           |}
+                                           |""".stripMargin)
 
-        verify(mockAuditConnector).sendExplicitAudit(eqTo(DeclarationData.name), eqTo(expectedDetail))(any(), any(), any())
+        verify(mockAuditConnector).sendExplicitAudit(eqTo(DeclarationData.name), eqTo(expectedDetail))(
+          any(),
+          any(),
+          any()
+        )
       }
 
       "DepartureDraftStarted" in {
@@ -55,16 +59,20 @@ class AuditServiceSpec extends SpecBase {
         service.audit(DepartureDraftStarted, lrn, eoriNumber)
 
         val expectedDetail = Json.parse(s"""
-             |{
-             |  "channel" : "web",
-             |  "detail" : {
-             |    "lrn" : "$lrn",
-             |    "eoriNumber" : "$eoriNumber"
-             |  }
-             |}
-             |""".stripMargin)
+                                           |{
+                                           |  "channel" : "web",
+                                           |  "detail" : {
+                                           |    "lrn" : "$lrn",
+                                           |    "eoriNumber" : "$eoriNumber"
+                                           |  }
+                                           |}
+                                           |""".stripMargin)
 
-        verify(mockAuditConnector).sendExplicitAudit(eqTo(DepartureDraftStarted.name), eqTo(expectedDetail))(any(), any(), any())
+        verify(mockAuditConnector).sendExplicitAudit(eqTo(DepartureDraftStarted.name), eqTo(expectedDetail))(
+          any(),
+          any(),
+          any()
+        )
       }
     }
   }

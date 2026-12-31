@@ -26,41 +26,29 @@ import play.api.libs.json.JsString
 
 class XPathSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
-  "must deserialise" in {
-    forAll(Gen.alphaNumStr) {
-      xPath =>
-        val json   = JsString(xPath)
-        val result = json.as[XPath]
-        result shouldEqual XPath(xPath)
+  "must deserialise" in
+    forAll(Gen.alphaNumStr) { xPath =>
+      val json   = JsString(xPath)
+      val result = json.as[XPath]
+      result shouldEqual XPath(xPath)
     }
-  }
 
   "isAmendable" must {
 
     "return true" when {
-      "xPath.task returns Some(value)" in {
-        forAll(arbitrary[XPath]) {
-          XPath =>
-            XPath.isAmendable shouldEqual true
-        }
-      }
+      "xPath.task returns Some(value)" in
+        forAll(arbitrary[XPath])(XPath => XPath.isAmendable shouldEqual true)
     }
 
     "return false" when {
-      "xPath.task returns None" in {
-        forAll(Gen.alphaNumStr) {
-          subPath =>
-            val xPath = "/CC015C/" + subPath
-            XPath(xPath).isAmendable shouldEqual false
+      "xPath.task returns None" in
+        forAll(Gen.alphaNumStr) { subPath =>
+          val xPath = "/CC015C/" + subPath
+          XPath(xPath).isAmendable shouldEqual false
         }
-      }
 
-      "xPath is anything else" in {
-        forAll(Gen.alphaNumStr) {
-          xPath =>
-            XPath(xPath).isAmendable shouldEqual false
-        }
-      }
+      "xPath is anything else" in
+        forAll(Gen.alphaNumStr)(xPath => XPath(xPath).isAmendable shouldEqual false)
     }
   }
 
@@ -340,7 +328,8 @@ class XPathSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
     "when /CC013C/Consignment/HouseConsignment[5]/ConsignmentItem[10]/PreviousDocument[22]/referenceNumber" must {
       "return Documents" in {
-        val xPath = XPath("/CC013C/Consignment/HouseConsignment[5]/ConsignmentItem[10]/PreviousDocument[22]/referenceNumber")
+        val xPath =
+          XPath("/CC013C/Consignment/HouseConsignment[5]/ConsignmentItem[10]/PreviousDocument[22]/referenceNumber")
         xPath.task.value shouldEqual Documents
       }
     }
@@ -425,4 +414,5 @@ class XPathSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
       }
     }
   }
+
 }

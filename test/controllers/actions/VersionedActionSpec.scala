@@ -31,6 +31,7 @@ class VersionedActionSpec extends SpecBase {
 
     def callRefine[A](request: AuthenticatedRequest[A]): Future[Either[Result, VersionedRequest[A]]] =
       refine(request)
+
   }
 
   "VersionedAction" when {
@@ -82,4 +83,5 @@ class VersionedActionSpec extends SpecBase {
       }
     }
   }
+
 }

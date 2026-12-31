@@ -34,52 +34,53 @@ class TransitOperationSpec extends SpecBase {
 
         "convert to API format" in {
 
-          val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "0"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "routeDetails" : {
-               |      "specificCircumstanceIndicator" : {
-               |        "code" : "A20",
-               |        "description" : "Express consignments in the context of exit summary declarations"
-               |      }
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+          val json: JsValue =
+            Json.parse(s"""
+                          |{
+                          |  "_id" : "$uuid",
+                          |  "lrn" : "$lrn",
+                          |  "eoriNumber" : "$eoriNumber",
+                          |  "isSubmitted" : "notSubmitted",
+                          |  "data" : {
+                          |    "preTaskList" : {
+                          |      "officeOfDeparture" : {
+                          |        "id" : "XI000142",
+                          |        "name" : "Belfast EPU",
+                          |        "phoneNumber" : "+44 (0)02896 931537"
+                          |      },
+                          |      "procedureType" : "normal",
+                          |      "declarationType" : {
+                          |        "code" : "TIR"
+                          |      },
+                          |      "additionalDeclarationType" : {
+                          |        "code" : "A"
+                          |      },
+                          |      "tirCarnetReference" : "1234567",
+                          |      "securityDetailsType" : {
+                          |        "code" : "0"
+                          |      },
+                          |      "detailsConfirmed" : true
+                          |    },
+                          |    "routeDetails" : {
+                          |      "specificCircumstanceIndicator" : {
+                          |        "code" : "A20",
+                          |        "description" : "Express consignments in the context of exit summary declarations"
+                          |      }
+                          |    },
+                          |    "transportDetails" : {
+                          |      "authorisationsAndLimit" : {
+                          |        "limit": {
+                          |          "limitDate": "2022-07-15"
+                          |        }
+                          |      }
+                          |    }
+                          |  },
+                          |  "tasks" : {},
+                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                          |  "isTransitional": false
+                          |}
+                          |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -110,45 +111,45 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "D"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "1"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "D"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "1"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {
+                                            |      "authorisationsAndLimit" : {
+                                            |        "limit": {
+                                            |          "limitDate": "2022-07-15"
+                                            |        }
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -179,45 +180,45 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "2"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "A"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "2"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {
+                                            |      "authorisationsAndLimit" : {
+                                            |        "limit": {
+                                            |          "limitDate": "2022-07-15"
+                                            |        }
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -248,45 +249,45 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "3"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "A"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "3"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {
+                                            |      "authorisationsAndLimit" : {
+                                            |        "limit": {
+                                            |          "limitDate": "2022-07-15"
+                                            |        }
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -317,39 +318,39 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "notSubmitted",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "1"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {}
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "A"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "1"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {}
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -382,52 +383,53 @@ class TransitOperationSpec extends SpecBase {
 
       "MRN is defined" must {
         "convert to API format" in {
-          val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "0"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "routeDetails" : {
-               |      "specificCircumstanceIndicator" : {
-               |        "code" : "A20",
-               |        "description" : "Express consignments in the context of exit summary declarations"
-               |      }
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+          val json: JsValue =
+            Json.parse(s"""
+                          |{
+                          |  "_id" : "$uuid",
+                          |  "lrn" : "$lrn",
+                          |  "eoriNumber" : "$eoriNumber",
+                          |  "isSubmitted" : "guaranteeAmendment",
+                          |  "data" : {
+                          |    "preTaskList" : {
+                          |      "officeOfDeparture" : {
+                          |        "id" : "XI000142",
+                          |        "name" : "Belfast EPU",
+                          |        "phoneNumber" : "+44 (0)02896 931537"
+                          |      },
+                          |      "procedureType" : "normal",
+                          |      "declarationType" : {
+                          |        "code" : "TIR"
+                          |      },
+                          |      "additionalDeclarationType" : {
+                          |        "code" : "A"
+                          |      },
+                          |      "tirCarnetReference" : "1234567",
+                          |      "securityDetailsType" : {
+                          |        "code" : "0"
+                          |      },
+                          |      "detailsConfirmed" : true
+                          |    },
+                          |    "routeDetails" : {
+                          |      "specificCircumstanceIndicator" : {
+                          |        "code" : "A20",
+                          |        "description" : "Express consignments in the context of exit summary declarations"
+                          |      }
+                          |    },
+                          |    "transportDetails" : {
+                          |      "authorisationsAndLimit" : {
+                          |        "limit": {
+                          |          "limitDate": "2022-07-15"
+                          |        }
+                          |      }
+                          |    }
+                          |  },
+                          |  "tasks" : {},
+                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                          |  "isTransitional": false
+                          |}
+                          |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -458,52 +460,53 @@ class TransitOperationSpec extends SpecBase {
 
       "MRN is not defined" must {
         "convert to API format" in {
-          val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "0"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "routeDetails" : {
-               |      "specificCircumstanceIndicator" : {
-               |        "code" : "A20",
-               |        "description" : "Express consignments in the context of exit summary declarations"
-               |      }
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+          val json: JsValue =
+            Json.parse(s"""
+                          |{
+                          |  "_id" : "$uuid",
+                          |  "lrn" : "$lrn",
+                          |  "eoriNumber" : "$eoriNumber",
+                          |  "isSubmitted" : "guaranteeAmendment",
+                          |  "data" : {
+                          |    "preTaskList" : {
+                          |      "officeOfDeparture" : {
+                          |        "id" : "XI000142",
+                          |        "name" : "Belfast EPU",
+                          |        "phoneNumber" : "+44 (0)02896 931537"
+                          |      },
+                          |      "procedureType" : "normal",
+                          |      "declarationType" : {
+                          |        "code" : "TIR"
+                          |      },
+                          |      "additionalDeclarationType" : {
+                          |        "code" : "A"
+                          |      },
+                          |      "tirCarnetReference" : "1234567",
+                          |      "securityDetailsType" : {
+                          |        "code" : "0"
+                          |      },
+                          |      "detailsConfirmed" : true
+                          |    },
+                          |    "routeDetails" : {
+                          |      "specificCircumstanceIndicator" : {
+                          |        "code" : "A20",
+                          |        "description" : "Express consignments in the context of exit summary declarations"
+                          |      }
+                          |    },
+                          |    "transportDetails" : {
+                          |      "authorisationsAndLimit" : {
+                          |        "limit": {
+                          |          "limitDate": "2022-07-15"
+                          |        }
+                          |      }
+                          |    }
+                          |  },
+                          |  "tasks" : {},
+                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                          |  "isTransitional": false
+                          |}
+                          |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -532,52 +535,53 @@ class TransitOperationSpec extends SpecBase {
 
       "amendmentTypeFlag is true" must {
         "convert to API format" in {
-          val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "0"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "routeDetails" : {
-               |      "specificCircumstanceIndicator" : {
-               |        "code" : "A20",
-               |        "description" : "Express consignments in the context of exit summary declarations"
-               |      }
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+          val json: JsValue =
+            Json.parse(s"""
+                          |{
+                          |  "_id" : "$uuid",
+                          |  "lrn" : "$lrn",
+                          |  "eoriNumber" : "$eoriNumber",
+                          |  "isSubmitted" : "guaranteeAmendment",
+                          |  "data" : {
+                          |    "preTaskList" : {
+                          |      "officeOfDeparture" : {
+                          |        "id" : "XI000142",
+                          |        "name" : "Belfast EPU",
+                          |        "phoneNumber" : "+44 (0)02896 931537"
+                          |      },
+                          |      "procedureType" : "normal",
+                          |      "declarationType" : {
+                          |        "code" : "TIR"
+                          |      },
+                          |      "additionalDeclarationType" : {
+                          |        "code" : "A"
+                          |      },
+                          |      "tirCarnetReference" : "1234567",
+                          |      "securityDetailsType" : {
+                          |        "code" : "0"
+                          |      },
+                          |      "detailsConfirmed" : true
+                          |    },
+                          |    "routeDetails" : {
+                          |      "specificCircumstanceIndicator" : {
+                          |        "code" : "A20",
+                          |        "description" : "Express consignments in the context of exit summary declarations"
+                          |      }
+                          |    },
+                          |    "transportDetails" : {
+                          |      "authorisationsAndLimit" : {
+                          |        "limit": {
+                          |          "limitDate": "2022-07-15"
+                          |        }
+                          |      }
+                          |    }
+                          |  },
+                          |  "tasks" : {},
+                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                          |  "isTransitional": false
+                          |}
+                          |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -608,52 +612,53 @@ class TransitOperationSpec extends SpecBase {
 
       "amendmentTypeFlag is false" must {
         "convert to API format" in {
-          val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "0"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "routeDetails" : {
-               |      "specificCircumstanceIndicator" : {
-               |        "code" : "A20",
-               |        "description" : "Express consignments in the context of exit summary declarations"
-               |      }
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+          val json: JsValue =
+            Json.parse(s"""
+                          |{
+                          |  "_id" : "$uuid",
+                          |  "lrn" : "$lrn",
+                          |  "eoriNumber" : "$eoriNumber",
+                          |  "isSubmitted" : "guaranteeAmendment",
+                          |  "data" : {
+                          |    "preTaskList" : {
+                          |      "officeOfDeparture" : {
+                          |        "id" : "XI000142",
+                          |        "name" : "Belfast EPU",
+                          |        "phoneNumber" : "+44 (0)02896 931537"
+                          |      },
+                          |      "procedureType" : "normal",
+                          |      "declarationType" : {
+                          |        "code" : "TIR"
+                          |      },
+                          |      "additionalDeclarationType" : {
+                          |        "code" : "A"
+                          |      },
+                          |      "tirCarnetReference" : "1234567",
+                          |      "securityDetailsType" : {
+                          |        "code" : "0"
+                          |      },
+                          |      "detailsConfirmed" : true
+                          |    },
+                          |    "routeDetails" : {
+                          |      "specificCircumstanceIndicator" : {
+                          |        "code" : "A20",
+                          |        "description" : "Express consignments in the context of exit summary declarations"
+                          |      }
+                          |    },
+                          |    "transportDetails" : {
+                          |      "authorisationsAndLimit" : {
+                          |        "limit": {
+                          |          "limitDate": "2022-07-15"
+                          |        }
+                          |      }
+                          |    }
+                          |  },
+                          |  "tasks" : {},
+                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                          |  "isTransitional": false
+                          |}
+                          |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -686,52 +691,53 @@ class TransitOperationSpec extends SpecBase {
 
         "convert to API format" in {
 
-          val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "0"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "routeDetails" : {
-               |      "specificCircumstanceIndicator" : {
-               |        "code" : "A20",
-               |        "description" : "Express consignments in the context of exit summary declarations"
-               |      }
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+          val json: JsValue =
+            Json.parse(s"""
+                          |{
+                          |  "_id" : "$uuid",
+                          |  "lrn" : "$lrn",
+                          |  "eoriNumber" : "$eoriNumber",
+                          |  "isSubmitted" : "guaranteeAmendment",
+                          |  "data" : {
+                          |    "preTaskList" : {
+                          |      "officeOfDeparture" : {
+                          |        "id" : "XI000142",
+                          |        "name" : "Belfast EPU",
+                          |        "phoneNumber" : "+44 (0)02896 931537"
+                          |      },
+                          |      "procedureType" : "normal",
+                          |      "declarationType" : {
+                          |        "code" : "TIR"
+                          |      },
+                          |      "additionalDeclarationType" : {
+                          |        "code" : "A"
+                          |      },
+                          |      "tirCarnetReference" : "1234567",
+                          |      "securityDetailsType" : {
+                          |        "code" : "0"
+                          |      },
+                          |      "detailsConfirmed" : true
+                          |    },
+                          |    "routeDetails" : {
+                          |      "specificCircumstanceIndicator" : {
+                          |        "code" : "A20",
+                          |        "description" : "Express consignments in the context of exit summary declarations"
+                          |      }
+                          |    },
+                          |    "transportDetails" : {
+                          |      "authorisationsAndLimit" : {
+                          |        "limit": {
+                          |          "limitDate": "2022-07-15"
+                          |        }
+                          |      }
+                          |    }
+                          |  },
+                          |  "tasks" : {},
+                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                          |  "isTransitional": false
+                          |}
+                          |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -764,45 +770,45 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "D"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "1"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "D"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "1"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {
+                                            |      "authorisationsAndLimit" : {
+                                            |        "limit": {
+                                            |          "limitDate": "2022-07-15"
+                                            |        }
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -835,45 +841,45 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "2"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "A"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "2"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {
+                                            |      "authorisationsAndLimit" : {
+                                            |        "limit": {
+                                            |          "limitDate": "2022-07-15"
+                                            |        }
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -906,45 +912,45 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "3"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {
-               |      "authorisationsAndLimit" : {
-               |        "limit": {
-               |          "limitDate": "2022-07-15"
-               |        }
-               |      }
-               |    }
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "A"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "3"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {
+                                            |      "authorisationsAndLimit" : {
+                                            |        "limit": {
+                                            |          "limitDate": "2022-07-15"
+                                            |        }
+                                            |      }
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -977,39 +983,39 @@ class TransitOperationSpec extends SpecBase {
         "convert to API format" in {
 
           val json: JsValue = Json.parse(s"""
-               |{
-               |  "_id" : "$uuid",
-               |  "lrn" : "$lrn",
-               |  "eoriNumber" : "$eoriNumber",
-               |  "isSubmitted" : "guaranteeAmendment",
-               |  "data" : {
-               |    "preTaskList" : {
-               |      "officeOfDeparture" : {
-               |        "id" : "XI000142",
-               |        "name" : "Belfast EPU",
-               |        "phoneNumber" : "+44 (0)02896 931537"
-               |      },
-               |      "procedureType" : "normal",
-               |      "declarationType" : {
-               |        "code" : "TIR"
-               |      },
-               |      "additionalDeclarationType" : {
-               |        "code" : "A"
-               |      },
-               |      "tirCarnetReference" : "1234567",
-               |      "securityDetailsType" : {
-               |        "code" : "1"
-               |      },
-               |      "detailsConfirmed" : true
-               |    },
-               |    "transportDetails" : {}
-               |  },
-               |  "tasks" : {},
-               |  "createdAt" : "2022-09-05T15:58:44.188Z",
-               |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-               |  "isTransitional": false
-               |}
-               |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "guaranteeAmendment",
+                                            |  "data" : {
+                                            |    "preTaskList" : {
+                                            |      "officeOfDeparture" : {
+                                            |        "id" : "XI000142",
+                                            |        "name" : "Belfast EPU",
+                                            |        "phoneNumber" : "+44 (0)02896 931537"
+                                            |      },
+                                            |      "procedureType" : "normal",
+                                            |      "declarationType" : {
+                                            |        "code" : "TIR"
+                                            |      },
+                                            |      "additionalDeclarationType" : {
+                                            |        "code" : "A"
+                                            |      },
+                                            |      "tirCarnetReference" : "1234567",
+                                            |      "securityDetailsType" : {
+                                            |        "code" : "1"
+                                            |      },
+                                            |      "detailsConfirmed" : true
+                                            |    },
+                                            |    "transportDetails" : {}
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -1039,4 +1045,5 @@ class TransitOperationSpec extends SpecBase {
     }
 
   }
+
 }

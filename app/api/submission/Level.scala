@@ -22,11 +22,12 @@ sealed trait Level
 
 object Level {
   case object ConsignmentLevel extends Level
-  case object ItemLevel extends Level
+  case object ItemLevel        extends Level
 
   implicit val reads: Reads[Level] =
-    ((__ \ "attachToAllItems").read[Boolean] orElse (__ \ "inferredAttachToAllItems").read[Boolean]).map {
+    (__ \ "attachToAllItems").read[Boolean].orElse((__ \ "inferredAttachToAllItems").read[Boolean]).map {
       case true  => ConsignmentLevel
       case false => ItemLevel
     }
+
 }

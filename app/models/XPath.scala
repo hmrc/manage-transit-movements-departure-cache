@@ -17,7 +17,7 @@
 package models
 
 import models.Task.*
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 import scala.util.Try
 
@@ -87,12 +87,12 @@ case class XPath(value: String) {
     }
 
     val pf: PartialFunction[String, Task] =
-      documents orElse
-        items orElse
-        traderDetails orElse
-        routeDetails orElse
-        transportDetails orElse
-        guaranteeDetails
+      documents
+        .orElse(items)
+        .orElse(traderDetails)
+        .orElse(routeDetails)
+        .orElse(transportDetails)
+        .orElse(guaranteeDetails)
 
     Try(pf.apply(value)).toOption
   }

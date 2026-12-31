@@ -22,10 +22,10 @@ import play.api.libs.json.*
 import scala.annotation.tailrec
 
 case class FunctionalError(
-  errorPointer: Option[XPath],
-  errorCode: String,
-  errorReason: Option[String],
-  originalAttributeValue: Option[String]
+    errorPointer: Option[XPath],
+    errorCode: String,
+    errorReason: Option[String],
+    originalAttributeValue: Option[String]
 ) {
 
   def section: Option[String] = errorPointer.flatMap(_.task).map(_.toString)
@@ -35,19 +35,20 @@ object FunctionalError {
 
   implicit val reads: Reads[FunctionalError] = Json.reads[FunctionalError]
 
-  implicit val writes: Writes[FunctionalError] = (
-    (__ \ "error").write[String] and
-      (__ \ "businessRuleId").writeNullable[String] and
-      (__ \ "section").writeNullable[String] and
-      (__ \ "invalidDataItem").writeNullable[String] and
-      (__ \ "invalidAnswer").writeNullable[String]
-  )(
-    functionalError =>
-      (functionalError.errorCode,
-       functionalError.errorReason,
-       functionalError.section,
-       functionalError.errorPointer.map(_.value),
-       functionalError.originalAttributeValue
+  implicit val writes: Writes[FunctionalError] =
+    (__ \ "error")
+      .write[String]
+      .and((__ \ "businessRuleId").writeNullable[String])
+      .and((__ \ "section").writeNullable[String])
+      .and((__ \ "invalidDataItem").writeNullable[String])
+      .and((__ \ "invalidAnswer").writeNullable[String])(functionalError =>
+        (
+          functionalError.errorCode,
+          functionalError.errorReason,
+          functionalError.section,
+          functionalError.errorPointer.map(_.value),
+          functionalError.originalAttributeValue
+        )
       )
-  )
+
 }

@@ -21,6 +21,7 @@ sealed trait Task {
 
   def taskError: (String, Status.Value) =
     taskName -> Status.Error
+
 }
 
 object Task {
@@ -64,4 +65,5 @@ object Task {
 
     override def toString: String = "Guarantee details"
   }
+
 }

@@ -53,96 +53,89 @@ class ApiServiceSpec extends SpecBase with BeforeAndAfterEach with ScalaCheckPro
   private val service = new ApiService(mockApiConnector, mockDeclaration)
 
   "submitDeclaration" must {
-    "call connector" in {
-      forAll(arbitrary[Phase]) {
-        version =>
-          beforeEach()
+    "call connector" in
+      forAll(arbitrary[Phase]) { version =>
+        beforeEach()
 
-          val userAnswers = emptyUserAnswers
+        val userAnswers = emptyUserAnswers
 
-          val expectedResult = HttpResponse(OK, "")
+        val expectedResult = HttpResponse(OK, "")
 
-          when(mockDeclaration.transform(any(), any(), any())).thenReturn(xml)
+        when(mockDeclaration.transform(any(), any(), any())).thenReturn(xml)
 
-          when(mockApiConnector.submitDeclaration(any(), any())(any())).thenReturn(Future.successful(expectedResult))
+        when(mockApiConnector.submitDeclaration(any(), any())(any())).thenReturn(Future.successful(expectedResult))
 
-          val result = service.submitDeclaration(userAnswers, version).futureValue
-          result shouldEqual expectedResult
+        val result = service.submitDeclaration(userAnswers, version).futureValue
+        result shouldEqual expectedResult
 
-          verify(mockApiConnector).submitDeclaration(eqTo(xml), eqTo(version))(any())
-          verify(mockDeclaration).transform(eqTo(userAnswers), eqTo(MovementReferenceNumber.Empty), eqTo(version))
+        verify(mockApiConnector).submitDeclaration(eqTo(xml), eqTo(version))(any())
+        verify(mockDeclaration).transform(eqTo(userAnswers), eqTo(MovementReferenceNumber.Empty), eqTo(version))
       }
-    }
   }
 
   "submitAmendment" must {
     val mrn = MovementReferenceNumber(Some("mrn"))
 
-    "call connector" in {
-      forAll(arbitrary[Phase]) {
-        version =>
-          beforeEach()
+    "call connector" in
+      forAll(arbitrary[Phase]) { version =>
+        beforeEach()
 
-          val userAnswers = emptyUserAnswersWithDepartureId
+        val userAnswers = emptyUserAnswersWithDepartureId
 
-          val expectedResult = HttpResponse(OK, "")
+        val expectedResult = HttpResponse(OK, "")
 
-          when(mockDeclaration.transform(any(), any(), any())).thenReturn(xml)
-          when(mockApiConnector.getMRN(any(), any())(any())).thenReturn(Future.successful(mrn))
-          when(mockApiConnector.submitAmendment(any(), any(), any())(any())).thenReturn(Future.successful(expectedResult))
+        when(mockDeclaration.transform(any(), any(), any())).thenReturn(xml)
+        when(mockApiConnector.getMRN(any(), any())(any())).thenReturn(Future.successful(mrn))
+        when(mockApiConnector.submitAmendment(any(), any(), any())(any())).thenReturn(Future.successful(expectedResult))
 
-          val result = service.submitAmendment(userAnswers, departureId, version).futureValue
-          result shouldEqual expectedResult
+        val result = service.submitAmendment(userAnswers, departureId, version).futureValue
+        result shouldEqual expectedResult
 
-          verify(mockApiConnector).getMRN(eqTo(departureId), eqTo(version))(any())
-          verify(mockApiConnector).submitAmendment(eqTo(departureId), eqTo(xml), eqTo(version))(any())
-          verify(mockDeclaration).transform(eqTo(userAnswers), eqTo(mrn), eqTo(version))
+        verify(mockApiConnector).getMRN(eqTo(departureId), eqTo(version))(any())
+        verify(mockApiConnector).submitAmendment(eqTo(departureId), eqTo(xml), eqTo(version))(any())
+        verify(mockDeclaration).transform(eqTo(userAnswers), eqTo(mrn), eqTo(version))
       }
-    }
   }
 
   "get" when {
     "no departure found" must {
-      "return None" in {
-        forAll(arbitrary[Phase]) {
-          version =>
-            beforeEach()
+      "return None" in
+        forAll(arbitrary[Phase]) { version =>
+          beforeEach()
 
-            when(mockApiConnector.getDeparture(any(), any())(any()))
-              .thenReturn(Future.successful(None))
+          when(mockApiConnector.getDeparture(any(), any())(any()))
+            .thenReturn(Future.successful(None))
 
-            val result = await(service.get(lrn, version))
-            result shouldEqual None
+          val result = await(service.get(lrn, version))
+          result shouldEqual None
 
-            verify(mockApiConnector).getDeparture(eqTo(lrn), eqTo(version))(any())
+          verify(mockApiConnector).getDeparture(eqTo(lrn), eqTo(version))(any())
         }
-      }
     }
 
     "departure found" when {
       "messages found" must {
-        "return list of messages" in {
-          forAll(arbitrary[Phase]) {
-            version =>
-              beforeEach()
+        "return list of messages" in
+          forAll(arbitrary[Phase]) { version =>
+            beforeEach()
 
-              val departure = Departure(departureId, lrn)
-              val messages  = Messages(Seq(Message("IE015")))
+            val departure = Departure(departureId, lrn)
+            val messages  = Messages(Seq(Message("IE015")))
 
-              when(mockApiConnector.getDeparture(any(), any())(any()))
-                .thenReturn(Future.successful(Some(departure)))
+            when(mockApiConnector.getDeparture(any(), any())(any()))
+              .thenReturn(Future.successful(Some(departure)))
 
-              when(mockApiConnector.getMessages(any(), any())(any()))
-                .thenReturn(Future.successful(messages))
+            when(mockApiConnector.getMessages(any(), any())(any()))
+              .thenReturn(Future.successful(messages))
 
-              val result = await(service.get(lrn, version))
-              result shouldEqual Some(messages)
+            val result = await(service.get(lrn, version))
+            result shouldEqual Some(messages)
 
-              verify(mockApiConnector).getDeparture(eqTo(lrn), eqTo(version))(any())
-              verify(mockApiConnector).getMessages(eqTo(departureId), eqTo(version))(any())
+            verify(mockApiConnector).getDeparture(eqTo(lrn), eqTo(version))(any())
+            verify(mockApiConnector).getMessages(eqTo(departureId), eqTo(version))(any())
           }
-        }
       }
     }
   }
+
 }

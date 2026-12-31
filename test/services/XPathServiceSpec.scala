@@ -395,4 +395,5 @@ class XPathServiceSpec extends SpecBase with BeforeAndAfterEach {
       result.departureId shouldEqual Some(departureId)
     }
   }
+
 }

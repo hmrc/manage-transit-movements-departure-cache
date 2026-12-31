@@ -20,11 +20,11 @@ import play.api.libs.functional.syntax.*
 import play.api.libs.json.*
 
 case class Metadata(
-  lrn: String,
-  eoriNumber: String,
-  isSubmitted: SubmissionState = SubmissionState.NotSubmitted,
-  data: JsObject = Json.obj(),
-  tasks: Map[String, Status.Value] = Map()
+    lrn: String,
+    eoriNumber: String,
+    isSubmitted: SubmissionState = SubmissionState.NotSubmitted,
+    data: JsObject = Json.obj(),
+    tasks: Map[String, Status.Value] = Map()
 ) {
 
   def updateTasks(tasks: Map[String, Status.Value]): Metadata =
@@ -35,6 +35,7 @@ case class Metadata(
 
   def updateLrn(lrn: String): Metadata =
     this.copy(lrn = lrn)
+
 }
 
 object Metadata {
@@ -44,22 +45,19 @@ object Metadata {
   implicit val nonSensitiveWrites: Writes[Metadata] = Json.writes[Metadata]
 
   def sensitiveReads(implicit sensitiveFormats: SensitiveFormats): Reads[Metadata] =
-    (
-      (__ \ "lrn").read[String] and
-        (__ \ "eoriNumber").read[String] and
-        (__ \ "isSubmitted").read[SubmissionState] and
-        (__ \ "data").read[JsObject](sensitiveFormats.jsObjectReads) and
-        (__ \ "tasks").read[Map[String, Status.Value]]
-    )(Metadata.apply)
+    (__ \ "lrn")
+      .read[String]
+      .and((__ \ "eoriNumber").read[String])
+      .and((__ \ "isSubmitted").read[SubmissionState])
+      .and((__ \ "data").read[JsObject](sensitiveFormats.jsObjectReads))
+      .and((__ \ "tasks").read[Map[String, Status.Value]])(Metadata.apply)
 
   def sensitiveWrites(implicit sensitiveFormats: SensitiveFormats): Writes[Metadata] =
-    (
-      (__ \ "lrn").write[String] and
-        (__ \ "eoriNumber").write[String] and
-        (__ \ "isSubmitted").write[SubmissionState] and
-        (__ \ "data").write[JsObject](sensitiveFormats.jsObjectWrites) and
-        (__ \ "tasks").write[Map[String, Status.Value]]
-    )(
-      md => Tuple.fromProductTyped(md)
-    )
+    (__ \ "lrn")
+      .write[String]
+      .and((__ \ "eoriNumber").write[String])
+      .and((__ \ "isSubmitted").write[SubmissionState])
+      .and((__ \ "data").write[JsObject](sensitiveFormats.jsObjectWrites))
+      .and((__ \ "tasks").write[Map[String, Status.Value]])(md => Tuple.fromProductTyped(md))
+
 }

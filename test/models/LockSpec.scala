@@ -35,22 +35,22 @@ class LockSpec extends SpecBase {
   "Lock" should {
 
     val json: JsValue = Json.parse(s"""
-         |{
-         |    "lrn" : "$lrn",
-         |    "eoriNumber" : "$eoriNumber",
-         |    "createdAt" : {
-         |        "$$date" : {
-         |            "$$numberLong" : "1662393524188"
-         |        }
-         |    },
-         |    "lastUpdated" : {
-         |        "$$date" : {
-         |            "$$numberLong" : "1662546803472"
-         |        }
-         |    },
-         |    "sessionId": "AB123"
-         |}
-         |""".stripMargin)
+                                      |{
+                                      |    "lrn" : "$lrn",
+                                      |    "eoriNumber" : "$eoriNumber",
+                                      |    "createdAt" : {
+                                      |        "$$date" : {
+                                      |            "$$numberLong" : "1662393524188"
+                                      |        }
+                                      |    },
+                                      |    "lastUpdated" : {
+                                      |        "$$date" : {
+                                      |            "$$numberLong" : "1662546803472"
+                                      |        }
+                                      |    },
+                                      |    "sessionId": "AB123"
+                                      |}
+                                      |""".stripMargin)
 
     "deserialise to Lock" in {
       val result = json.as[Lock]
@@ -62,4 +62,5 @@ class LockSpec extends SpecBase {
       result shouldEqual json
     }
   }
+
 }

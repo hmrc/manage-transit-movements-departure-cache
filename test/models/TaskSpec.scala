@@ -87,4 +87,5 @@ class TaskSpec extends SpecBase with ScalaCheckPropertyChecks {
       Items.toString shouldEqual "Items"
     }
   }
+
 }

@@ -68,4 +68,5 @@ class LockControllerSpec extends LockRepositorySpecBase {
       response.status shouldEqual 400
     }
   }
+
 }

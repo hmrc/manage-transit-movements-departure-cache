@@ -27,48 +27,49 @@ object TransitOperation {
 
   def transform(uA: UserAnswers, mrn: Option[String], amendmentTypeFlag: Boolean): TransitOperationType02 =
     uA.metadata.data.as[TransitOperationType02](transitOperationType02.reads(uA.lrn, mrn, amendmentTypeFlag))
+
 }
 
 object transitOperationType02 {
 
   def reads(lrn: String, mrn: Option[String], amendmentTypeFlag: Boolean): Reads[TransitOperationType02] =
-    CommonTransitOperation.reads.map(
-      readsData =>
-        TransitOperationType02(
-          LRN = if (mrn.isDefined) None else Some(lrn),
-          MRN = mrn,
-          declarationType = readsData.declarationType,
-          additionalDeclarationType = readsData.additionalDeclarationType,
-          TIRCarnetNumber = readsData.TIRCarnetNumber,
-          presentationOfTheGoodsDateAndTime = None,
-          security = readsData.security,
-          reducedDatasetIndicator = readsData.reducedDatasetIndicator,
-          specificCircumstanceIndicator = readsData.specificCircumstanceIndicator,
-          communicationLanguageAtDeparture = None,
-          bindingItinerary = readsData.bindingItinerary,
-          amendmentTypeFlag = amendmentTypeFlag,
-          limitDate = readsData.limitDate
-        )
+    CommonTransitOperation.reads.map(readsData =>
+      TransitOperationType02(
+        LRN = if (mrn.isDefined) None else Some(lrn),
+        MRN = mrn,
+        declarationType = readsData.declarationType,
+        additionalDeclarationType = readsData.additionalDeclarationType,
+        TIRCarnetNumber = readsData.TIRCarnetNumber,
+        presentationOfTheGoodsDateAndTime = None,
+        security = readsData.security,
+        reducedDatasetIndicator = readsData.reducedDatasetIndicator,
+        specificCircumstanceIndicator = readsData.specificCircumstanceIndicator,
+        communicationLanguageAtDeparture = None,
+        bindingItinerary = readsData.bindingItinerary,
+        amendmentTypeFlag = amendmentTypeFlag,
+        limitDate = readsData.limitDate
+      )
     )
+
 }
 
 object transitOperationType03 {
 
   def reads(lrn: String): Reads[TransitOperationType03] =
-    CommonTransitOperation.reads.map(
-      readsData =>
-        TransitOperationType03(
-          LRN = lrn,
-          declarationType = readsData.declarationType,
-          additionalDeclarationType = readsData.additionalDeclarationType,
-          TIRCarnetNumber = readsData.TIRCarnetNumber,
-          presentationOfTheGoodsDateAndTime = None,
-          security = readsData.security,
-          reducedDatasetIndicator = readsData.reducedDatasetIndicator,
-          specificCircumstanceIndicator = readsData.specificCircumstanceIndicator,
-          communicationLanguageAtDeparture = None,
-          bindingItinerary = readsData.bindingItinerary,
-          limitDate = readsData.limitDate
-        )
+    CommonTransitOperation.reads.map(readsData =>
+      TransitOperationType03(
+        LRN = lrn,
+        declarationType = readsData.declarationType,
+        additionalDeclarationType = readsData.additionalDeclarationType,
+        TIRCarnetNumber = readsData.TIRCarnetNumber,
+        presentationOfTheGoodsDateAndTime = None,
+        security = readsData.security,
+        reducedDatasetIndicator = readsData.reducedDatasetIndicator,
+        specificCircumstanceIndicator = readsData.specificCircumstanceIndicator,
+        communicationLanguageAtDeparture = None,
+        bindingItinerary = readsData.bindingItinerary,
+        limitDate = readsData.limitDate
+      )
     )
+
 }

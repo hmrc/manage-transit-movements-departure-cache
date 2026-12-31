@@ -19,7 +19,7 @@ package api.submission
 import generated.*
 import models.UserAnswers
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 object Authorisations {
 
@@ -28,18 +28,19 @@ object Authorisations {
 
   implicit val authorisationsReads: Reads[Seq[AuthorisationType02]] =
     authorisationsPath.readArray[AuthorisationType02](authorisationType02.reads)
+
 }
 
 object authorisationType02 {
 
   def reads(index: Int): Reads[AuthorisationType02] = {
     lazy val authorisationTypeReads: Reads[String] =
-      (__ \ "authorisationType" \ "code").read[String] orElse (__ \ "inferredAuthorisationType" \ "code").read[String]
+      (__ \ "authorisationType" \ "code").read[String].orElse((__ \ "inferredAuthorisationType" \ "code").read[String])
 
-    (
-      Reads.pure[BigInt](index) and
-        authorisationTypeReads and
-        (__ \ "authorisationReferenceNumber").read[String]
-    )(AuthorisationType02.apply)
+    Reads
+      .pure[BigInt](index)
+      .and(authorisationTypeReads)
+      .and((__ \ "authorisationReferenceNumber").read[String])(AuthorisationType02.apply)
   }
+
 }

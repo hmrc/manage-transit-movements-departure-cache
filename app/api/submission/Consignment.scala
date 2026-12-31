@@ -67,10 +67,10 @@ object Consignment {
     def update(f: ConsignmentType23 => ConsignmentType23): ConsignmentType23 = f(value)
 
     private def rollUp[A, B](
-      consignmentLevel: ConsignmentType23 => Option[A],
-      itemLevel: ConsignmentItemType10 => Option[B],
-      updateConsignmentLevel: Option[A] => ConsignmentType23 => ConsignmentType23,
-      updateItemLevel: Option[B] => ConsignmentItemType10 => ConsignmentItemType10
+        consignmentLevel: ConsignmentType23 => Option[A],
+        itemLevel: ConsignmentItemType10 => Option[B],
+        updateConsignmentLevel: Option[A] => ConsignmentType23 => ConsignmentType23,
+        updateItemLevel: Option[B] => ConsignmentItemType10 => ConsignmentItemType10
     )(f: B => A): ConsignmentType23 =
       value.HouseConsignment.flatMap(_.ConsignmentItem).map(itemLevel) match {
         case itemLevelValues if itemLevelValues.nonEmpty =>
@@ -95,7 +95,9 @@ object Consignment {
         case _ =>
           value
       }
+
   }
+
 }
 
 object consignmentType23 {
@@ -107,26 +109,31 @@ object consignmentType23 {
     inlandModeOfTransport      <- (transportDetailsPath \ "inlandMode" \ "code").readNullable[String]
     modeOfTransportAtTheBorder <- (transportDetailsPath \ "borderModeOfTransport" \ "code").readNullable[String]
     referenceNumberUCR         <- (preRequisitesPath \ "uniqueConsignmentReference").readNullable[String]
-    carrier                    <- (transportDetailsPath \ "carrierDetails").readNullable[CarrierType06](carrierType06.reads)
-    consignor                  <- (consignmentPath \ "consignor").readNullable[ConsignorType10](consignorType10.reads)
-    consignee                  <- (consignmentPath \ "consignee").readNullable[ConsigneeType05](consigneeType05.reads)
-    additionalSupplyChainActors <- (transportDetailsPath \ "supplyChainActors").readArray[AdditionalSupplyChainActorType01](
-      additionalSupplyChainActorType01.reads
+    carrier   <- (transportDetailsPath \ "carrierDetails").readNullable[CarrierType06](carrierType06.reads)
+    consignor <- (consignmentPath \ "consignor").readNullable[ConsignorType10](consignorType10.reads)
+    consignee <- (consignmentPath \ "consignee").readNullable[ConsigneeType05](consigneeType05.reads)
+    additionalSupplyChainActors <- (transportDetailsPath \ "supplyChainActors")
+      .readArray[AdditionalSupplyChainActorType01](
+        additionalSupplyChainActorType01.reads
+      )
+    transportEquipment <- transportEquipmentReads
+    locationOfGoods <- (routeDetailsPath \ "locationOfGoods").readNullable[LocationOfGoodsType04](
+      locationOfGoodsType04.reads
     )
-    transportEquipment         <- transportEquipmentReads
-    locationOfGoods            <- (routeDetailsPath \ "locationOfGoods").readNullable[LocationOfGoodsType04](locationOfGoodsType04.reads)
     departureTransportMeans    <- departureTransportMeansReads
     countriesOfRouting         <- countriesOfRoutingReads
     activeBorderTransportMeans <- activeBorderTransportMeansReads
-    placeOfLoading             <- (loadingAndUnloadingPath \ "loading").readNullable[PlaceOfLoadingType](placeOfLoadingType.reads)
-    placeOfUnloading           <- (loadingAndUnloadingPath \ "unloading").readNullable[PlaceOfUnloadingType](placeOfUnloadingType.reads)
-    previousDocuments          <- previousDocumentsReads
-    supportingDocuments        <- supportingDocumentsReads
-    transportDocuments         <- transportDocumentsReads
-    transportCharges           <- __.read[Option[TransportChargesType01]](transportChargesType.reads)
-    houseConsignments          <- __.read[HouseConsignmentType13](houseConsignmentType10.reads()).map(Seq(_))
-    additionalReference        <- additionalReferenceReads
-    additionalInformation      <- additionalInformationReads
+    placeOfLoading <- (loadingAndUnloadingPath \ "loading").readNullable[PlaceOfLoadingType](placeOfLoadingType.reads)
+    placeOfUnloading <- (loadingAndUnloadingPath \ "unloading").readNullable[PlaceOfUnloadingType](
+      placeOfUnloadingType.reads
+    )
+    previousDocuments     <- previousDocumentsReads
+    supportingDocuments   <- supportingDocumentsReads
+    transportDocuments    <- transportDocumentsReads
+    transportCharges      <- __.read[Option[TransportChargesType01]](transportChargesType.reads)
+    houseConsignments     <- __.read[HouseConsignmentType13](houseConsignmentType10.reads()).map(Seq(_))
+    additionalReference   <- additionalReferenceReads
+    additionalInformation <- additionalInformationReads
   } yield ConsignmentType23(
     countryOfDispatch = countryOfDispatch,
     countryOfDestination = countryOfDestination,
@@ -156,11 +163,10 @@ object consignmentType23 {
   )
 
   def transportEquipmentReads: Reads[Seq[TransportEquipmentType03]] =
-    itemsPath.read[Seq[JsValue]].flatMap {
-      items =>
-        equipmentsPath.readFilteredArray[TransportEquipmentType03](
-          _.hasBeenAddedToItem(items)
-        )(transportEquipmentType03.reads(_, items))
+    itemsPath.read[Seq[JsValue]].flatMap { items =>
+      equipmentsPath.readFilteredArray[TransportEquipmentType03](
+        _.hasBeenAddedToItem(items)
+      )(transportEquipmentType03.reads(_, items))
     }
 
   def departureTransportMeansReads: Reads[Seq[DepartureTransportMeansType01]] =
@@ -199,42 +205,47 @@ object consignmentType23 {
     documentsPath.readFilteredArray[TransportDocumentType01](
       _.hasCorrectTypeAndLevel("Transport", ConsignmentLevel)
     )(transportDocumentType01.reads)
+
 }
 
 object carrierType06 {
 
-  implicit val reads: Reads[CarrierType06] = (
-    (__ \ "identificationNumber").read[String] and
-      (__ \ "contact").readNullable[ContactPersonType03](contactPersonType03.reads)
-  )(CarrierType06.apply)
+  implicit val reads: Reads[CarrierType06] =
+    (__ \ "identificationNumber")
+      .read[String]
+      .and((__ \ "contact").readNullable[ContactPersonType03](contactPersonType03.reads))(CarrierType06.apply)
+
 }
 
 object consignorType10 {
 
-  implicit val reads: Reads[ConsignorType10] = (
-    (__ \ "eori").readNullable[String] and
-      (__ \ "name").readNullable[String] and
-      __.read[Option[AddressType14]](addressType14.optionalReads) and
-      (__ \ "contact").readNullable[ContactPersonType03](contactPersonType03.reads)
-  )(ConsignorType10.apply)
+  implicit val reads: Reads[ConsignorType10] =
+    (__ \ "eori")
+      .readNullable[String]
+      .and((__ \ "name").readNullable[String])
+      .and(__.read[Option[AddressType14]](addressType14.optionalReads))
+      .and((__ \ "contact").readNullable[ContactPersonType03](contactPersonType03.reads))(ConsignorType10.apply)
+
 }
 
 object consigneeType05 {
 
-  implicit val reads: Reads[ConsigneeType05] = (
-    (__ \ "eori").readNullable[String] and
-      (__ \ "name").readNullable[String] and
-      __.read[Option[AddressType14]](addressType14.optionalReads)
-  )(ConsigneeType05.apply)
+  implicit val reads: Reads[ConsigneeType05] =
+    (__ \ "eori")
+      .readNullable[String]
+      .and((__ \ "name").readNullable[String])
+      .and(__.read[Option[AddressType14]](addressType14.optionalReads))(ConsigneeType05.apply)
+
 }
 
 object additionalSupplyChainActorType01 {
 
-  def reads(index: Int): Reads[AdditionalSupplyChainActorType01] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "supplyChainActorType" \ "role").read[String] and
-      (__ \ "identificationNumber").read[String]
-  )(AdditionalSupplyChainActorType01.apply)
+  def reads(index: Int): Reads[AdditionalSupplyChainActorType01] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "supplyChainActorType" \ "role").read[String])
+      .and((__ \ "identificationNumber").read[String])(AdditionalSupplyChainActorType01.apply)
+
 }
 
 object transportEquipmentType03 {
@@ -249,143 +260,151 @@ object transportEquipmentType03 {
       val uuid  = transportEquipment.asOpt((__ \ "uuid").read[UUID])
       uuid.exists(uuids.contains)
     }
+
   }
 
   def apply(
-    sequenceNumber: BigInt,
-    containerIdentificationNumber: Option[String],
-    Seal: Seq[SealType01],
-    GoodsReference: Seq[GoodsReferenceType01]
+      sequenceNumber: BigInt,
+      containerIdentificationNumber: Option[String],
+      Seal: Seq[SealType01],
+      GoodsReference: Seq[GoodsReferenceType01]
   ): TransportEquipmentType03 =
     TransportEquipmentType03(sequenceNumber, containerIdentificationNumber, Seal.length, Seal, GoodsReference)
 
-  private def goodsReferencesReads(transportEquipmentUuid: UUID, items: Seq[JsValue]): Reads[Seq[GoodsReferenceType01]] =
+  private def goodsReferencesReads(
+      transportEquipmentUuid: UUID,
+      items: Seq[JsValue]
+  ): Reads[Seq[GoodsReferenceType01]] =
     Reads.pure {
       items.zipWithSequenceNumber
-        .foldLeft[Seq[Int]](Nil) {
-          case (acc, (value, itemIndex)) =>
-            value.validate(uuidReads) match {
-              case JsSuccess(`transportEquipmentUuid`, _) => acc :+ itemIndex
-              case _                                      => acc
-            }
+        .foldLeft[Seq[Int]](Nil) { case (acc, (value, itemIndex)) =>
+          value.validate(uuidReads) match {
+            case JsSuccess(`transportEquipmentUuid`, _) => acc :+ itemIndex
+            case _                                      => acc
+          }
         }
         .zipWithSequenceNumber
-        .map {
-          case (declarationGoodsItemNumber, sequenceNumber) =>
-            GoodsReferenceType01(sequenceNumber, BigInt(declarationGoodsItemNumber))
+        .map { case (declarationGoodsItemNumber, sequenceNumber) =>
+          GoodsReferenceType01(sequenceNumber, BigInt(declarationGoodsItemNumber))
         }
     }
 
-  def reads(index: Int, items: Seq[JsValue]): Reads[TransportEquipmentType03] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "containerIdentificationNumber").readNullable[String] and
-      (__ \ "seals").readArray[SealType01](sealType01.reads) and
-      (__ \ "uuid").read[UUID].flatMap(goodsReferencesReads(_, items))
-  )(transportEquipmentType03.apply)
+  def reads(index: Int, items: Seq[JsValue]): Reads[TransportEquipmentType03] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "containerIdentificationNumber").readNullable[String])
+      .and((__ \ "seals").readArray[SealType01](sealType01.reads))
+      .and((__ \ "uuid").read[UUID].flatMap(goodsReferencesReads(_, items)))(transportEquipmentType03.apply)
+
 }
 
 object sealType01 {
 
-  def reads(index: Int): Reads[SealType01] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "identificationNumber").read[String]
-  )(SealType01.apply)
+  def reads(index: Int): Reads[SealType01] =
+    Reads.pure[BigInt](index).and((__ \ "identificationNumber").read[String])(SealType01.apply)
+
 }
 
 object locationOfGoodsType04 {
 
   private lazy val typeOfLocationReads: Reads[String] =
-    (__ \ "typeOfLocation" \ "type").read[String] orElse
-      (__ \ "inferredTypeOfLocation" \ "type").read[String]
+    (__ \ "typeOfLocation" \ "type").read[String].orElse((__ \ "inferredTypeOfLocation" \ "type").read[String])
 
   private lazy val qualifierOfIdentificationReads: Reads[String] =
-    (__ \ "qualifierOfIdentification" \ "qualifier").read[String] orElse
-      (__ \ "inferredQualifierOfIdentification" \ "qualifier").read[String]
+    (__ \ "qualifierOfIdentification" \ "qualifier")
+      .read[String]
+      .orElse((__ \ "inferredQualifierOfIdentification" \ "qualifier").read[String])
 
-  implicit val reads: Reads[LocationOfGoodsType04] = (
-    typeOfLocationReads and
-      qualifierOfIdentificationReads and
-      (__ \ "identifier" \ "authorisationNumber").readNullable[String] and
-      (__ \ "identifier" \ "additionalIdentifier").readNullable[String] and
-      (__ \ "identifier" \ "unLocode").readNullable[String] and
-      (__ \ "identifier" \ "customsOffice").readNullable[CustomsOfficeType02](customsOfficeType02.reads) and
-      (__ \ "identifier" \ "coordinates").readNullable[GNSSType](gnssType.reads) and
-      (__ \ "identifier" \ "eori").readNullable[EconomicOperatorType02](economicOperatorType02.reads) and
-      (__ \ "identifier").read[Option[AddressType06]](addressType06.optionalReads) and
-      Reads.pure[Option[PostcodeAddressType]](None) and
-      (__ \ "contact").readNullable[ContactPersonType01](contactPersonType01.reads)
-  )(LocationOfGoodsType04.apply)
+  implicit val reads: Reads[LocationOfGoodsType04] =
+    typeOfLocationReads
+      .and(qualifierOfIdentificationReads)
+      .and((__ \ "identifier" \ "authorisationNumber").readNullable[String])
+      .and((__ \ "identifier" \ "additionalIdentifier").readNullable[String])
+      .and((__ \ "identifier" \ "unLocode").readNullable[String])
+      .and((__ \ "identifier" \ "customsOffice").readNullable[CustomsOfficeType02](customsOfficeType02.reads))
+      .and((__ \ "identifier" \ "coordinates").readNullable[GNSSType](gnssType.reads))
+      .and((__ \ "identifier" \ "eori").readNullable[EconomicOperatorType02](economicOperatorType02.reads))
+      .and((__ \ "identifier").read[Option[AddressType06]](addressType06.optionalReads))
+      .and(Reads.pure[Option[PostcodeAddressType]](None))
+      .and((__ \ "contact").readNullable[ContactPersonType01](contactPersonType01.reads))(LocationOfGoodsType04.apply)
+
 }
 
 object customsOfficeType02 {
 
   implicit val reads: Reads[CustomsOfficeType02] =
     (__ \ "id").read[String].map(CustomsOfficeType02.apply)
+
 }
 
 object gnssType {
 
-  implicit val reads: Reads[GNSSType] = (
-    (__ \ "latitude").read[String] and
-      (__ \ "longitude").read[String]
-  )(GNSSType.apply)
+  implicit val reads: Reads[GNSSType] =
+    (__ \ "latitude").read[String].and((__ \ "longitude").read[String])(GNSSType.apply)
+
 }
 
 object economicOperatorType02 {
 
   implicit val reads: Reads[EconomicOperatorType02] =
     __.read[String].map(EconomicOperatorType02.apply)
+
 }
 
 object departureTransportMeansType01 {
 
-  def reads(index: Int): Reads[DepartureTransportMeansType01] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "identification" \ "type").read[String] and
-      (__ \ "meansIdentificationNumber").read[String] and
-      (__ \ "vehicleCountry" \ "code").read[String]
-  )(DepartureTransportMeansType01.apply)
+  def reads(index: Int): Reads[DepartureTransportMeansType01] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "identification" \ "type").read[String])
+      .and((__ \ "meansIdentificationNumber").read[String])
+      .and((__ \ "vehicleCountry" \ "code").read[String])(DepartureTransportMeansType01.apply)
+
 }
 
 object countryOfRoutingOfConsignmentType02 {
 
-  def reads(index: Int): Reads[CountryOfRoutingOfConsignmentType02] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "countryOfRouting" \ "code").read[String]
-  )(CountryOfRoutingOfConsignmentType02.apply)
+  def reads(index: Int): Reads[CountryOfRoutingOfConsignmentType02] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "countryOfRouting" \ "code").read[String])(CountryOfRoutingOfConsignmentType02.apply)
+
 }
 
 object activeBorderTransportMeansType03 {
 
   private lazy val identificationReads: Reads[String] =
-    (__ \ "identification" \ "code").read[String] orElse (__ \ "inferredIdentification" \ "code").read[String]
+    (__ \ "identification" \ "code").read[String].orElse((__ \ "inferredIdentification" \ "code").read[String])
 
-  def reads(index: Int): Reads[ActiveBorderTransportMeansType03] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "customsOfficeActiveBorder" \ "id").read[String] and
-      identificationReads and
-      (__ \ "identificationNumber").read[String] and
-      (__ \ "nationality" \ "code").read[String] and
-      (__ \ "conveyanceReferenceNumber").readNullable[String]
-  )(ActiveBorderTransportMeansType03.apply)
+  def reads(index: Int): Reads[ActiveBorderTransportMeansType03] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "customsOfficeActiveBorder" \ "id").read[String])
+      .and(identificationReads)
+      .and((__ \ "identificationNumber").read[String])
+      .and((__ \ "nationality" \ "code").read[String])
+      .and((__ \ "conveyanceReferenceNumber").readNullable[String])(ActiveBorderTransportMeansType03.apply)
+
 }
 
 object placeOfLoadingType {
 
-  implicit val reads: Reads[PlaceOfLoadingType] = (
-    (__ \ "unLocode").readNullable[String] and
-      (__ \ "additionalInformation" \ "country" \ "code").readNullable[String] and
-      (__ \ "additionalInformation" \ "location").readNullable[String]
-  )(PlaceOfLoadingType.apply)
+  implicit val reads: Reads[PlaceOfLoadingType] =
+    (__ \ "unLocode")
+      .readNullable[String]
+      .and((__ \ "additionalInformation" \ "country" \ "code").readNullable[String])
+      .and((__ \ "additionalInformation" \ "location").readNullable[String])(PlaceOfLoadingType.apply)
+
 }
 
 object placeOfUnloadingType {
 
-  implicit val reads: Reads[PlaceOfUnloadingType] = (
-    (__ \ "unLocode").readNullable[String] and
-      (__ \ "additionalInformation" \ "country" \ "code").readNullable[String] and
-      (__ \ "additionalInformation" \ "location").readNullable[String]
-  )(PlaceOfUnloadingType.apply)
+  implicit val reads: Reads[PlaceOfUnloadingType] =
+    (__ \ "unLocode")
+      .readNullable[String]
+      .and((__ \ "additionalInformation" \ "country" \ "code").readNullable[String])
+      .and((__ \ "additionalInformation" \ "location").readNullable[String])(PlaceOfUnloadingType.apply)
+
 }
 
 object transportChargesType {
@@ -394,6 +413,7 @@ object transportChargesType {
     (equipmentsAndChargesPath \ "paymentMethod" \ "method")
       .readNullable[String]
       .map(_.map(TransportChargesType01.apply))
+
 }
 
 object houseConsignmentType10 {
@@ -401,7 +421,8 @@ object houseConsignmentType10 {
   def reads(goodsItemNumberAcc: Int = 0): Reads[HouseConsignmentType13] =
     for {
       documents <- documentsPath.readWithDefault[JsArray](JsArray()).map(_.value.toSeq)
-      consignmentItemReads = (goodsItemNumber: Int) => consignmentItemType10.reads(goodsItemNumber, goodsItemNumberAcc + goodsItemNumber, documents)
+      consignmentItemReads = (goodsItemNumber: Int) =>
+        consignmentItemType10.reads(goodsItemNumber, goodsItemNumberAcc + goodsItemNumber, documents)
       consignmentItems  <- itemsPath.readArray[ConsignmentItemType10](consignmentItemReads)
       previousDocuments <- previousDocumentExportReads
     } yield HouseConsignmentType13(
@@ -421,96 +442,107 @@ object houseConsignmentType10 {
 
     def updateItems(f: ConsignmentItemType10 => ConsignmentItemType10): HouseConsignmentType13 =
       value.copy(ConsignmentItem = value.ConsignmentItem.map(f))
+
   }
+
 }
 
 object consignmentItemType10 {
 
   /** @param goodsItemNumber
-    *   should be unique to the house consignment (essentially the sequence number of an item within a house consignment)
+    *   should be unique to the house consignment (essentially the sequence number of an item within a house
+    *   consignment)
     * @param declarationGoodsItemNumber
     *   should be unique to the consignment as a whole
     * @param documents
     *   documents as provided in the documents journey
     * @return
     */
-  def reads(goodsItemNumber: Int, declarationGoodsItemNumber: Int, documents: Seq[JsValue]): Reads[ConsignmentItemType10] =
-    (__ \ "documents").readWithDefault[JsArray](JsArray()).map(_.value.toSeq).flatMap {
-      itemDocuments =>
-        def readDocuments[T](`type`: String)(implicit rds: Int => Reads[T]): Reads[Seq[T]] =
-          Reads.pure {
-            documents.readFilteredValuesAs {
-              document =>
-                document.hasCorrectTypeAndLevel(`type`, ItemLevel) && document.addedForItem(itemDocuments)
-            }
+  def reads(
+      goodsItemNumber: Int,
+      declarationGoodsItemNumber: Int,
+      documents: Seq[JsValue]
+  ): Reads[ConsignmentItemType10] =
+    (__ \ "documents").readWithDefault[JsArray](JsArray()).map(_.value.toSeq).flatMap { itemDocuments =>
+      def readDocuments[T](`type`: String)(implicit rds: Int => Reads[T]): Reads[Seq[T]] =
+        Reads.pure {
+          documents.readFilteredValuesAs { document =>
+            document.hasCorrectTypeAndLevel(`type`, ItemLevel) && document.addedForItem(itemDocuments)
           }
+        }
 
-        (
-          Reads.pure[BigInt](goodsItemNumber) and
-            Reads.pure[BigInt](declarationGoodsItemNumber) and
-            (__ \ "declarationType" \ "code").readNullable[String] and
-            (__ \ "countryOfDispatch" \ "code").readNullable[String] and
-            (__ \ "countryOfDestination" \ "code").readNullable[String] and
-            (__ \ "uniqueConsignmentReference").readNullable[String] and
-            (__ \ "supplyChainActors").readArray[AdditionalSupplyChainActorType01](additionalSupplyChainActorType01.reads) and
-            __.read[CommodityType10](commodityType10.reads) and
-            (__ \ "packages").readArray[PackagingType01](packagingType01.reads) and
-            readDocuments[PreviousDocumentType08]("Previous")(previousDocumentType08.reads(goodsItemNumber, _)) and
-            readDocuments[SupportingDocumentType03]("Support")(supportingDocumentType03.reads) and
-            (__ \ "additionalReferences").readArray[AdditionalReferenceType01](additionalReferenceType01.reads) and
-            (__ \ "additionalInformationList").readArray[AdditionalInformationType02](additionalInformationType02.itemReads)
+      Reads
+        .pure[BigInt](goodsItemNumber)
+        .and(Reads.pure[BigInt](declarationGoodsItemNumber))
+        .and((__ \ "declarationType" \ "code").readNullable[String])
+        .and((__ \ "countryOfDispatch" \ "code").readNullable[String])
+        .and((__ \ "countryOfDestination" \ "code").readNullable[String])
+        .and((__ \ "uniqueConsignmentReference").readNullable[String])
+        .and(
+          (__ \ "supplyChainActors").readArray[AdditionalSupplyChainActorType01](additionalSupplyChainActorType01.reads)
+        )
+        .and(__.read[CommodityType10](commodityType10.reads))
+        .and((__ \ "packages").readArray[PackagingType01](packagingType01.reads))
+        .and(readDocuments[PreviousDocumentType08]("Previous")(previousDocumentType08.reads(goodsItemNumber, _)))
+        .and(readDocuments[SupportingDocumentType03]("Support")(supportingDocumentType03.reads))
+        .and((__ \ "additionalReferences").readArray[AdditionalReferenceType01](additionalReferenceType01.reads))
+        .and(
+          (__ \ "additionalInformationList")
+            .readArray[AdditionalInformationType02](additionalInformationType02.itemReads)
         )(ConsignmentItemType10.apply)
     }
+
 }
 
 object commodityType10 {
 
-  implicit val reads: Reads[CommodityType10] = (
-    (__ \ "description").read[String] and
-      (__ \ "customsUnionAndStatisticsCode").readNullable[String] and
-      __.read[Option[CommodityCodeType04]](commodityCodeType04.reads) and
-      (__ \ "dangerousGoodsList").readArray[DangerousGoodsType01](dangerousGoodsType01.reads) and
-      __.read[GoodsMeasureType04](goodsMeasureType04.reads)
-  )(CommodityType10.apply)
+  implicit val reads: Reads[CommodityType10] =
+    (__ \ "description")
+      .read[String]
+      .and((__ \ "customsUnionAndStatisticsCode").readNullable[String])
+      .and(__.read[Option[CommodityCodeType04]](commodityCodeType04.reads))
+      .and((__ \ "dangerousGoodsList").readArray[DangerousGoodsType01](dangerousGoodsType01.reads))
+      .and(__.read[GoodsMeasureType04](goodsMeasureType04.reads))(CommodityType10.apply)
+
 }
 
 object commodityCodeType04 {
 
-  implicit val reads: Reads[Option[CommodityCodeType04]] = (
-    (__ \ "commodityCode").readNullable[String] and
-      (__ \ "combinedNomenclatureCode").readNullable[String]
-  ).tupled.map {
-    case (Some(harmonizedSystemSubHeadingCode), combinedNomenclatureCode) =>
-      Some(CommodityCodeType04(harmonizedSystemSubHeadingCode, combinedNomenclatureCode))
-    case _ => None
-  }
+  implicit val reads: Reads[Option[CommodityCodeType04]] =
+    (__ \ "commodityCode").readNullable[String].and((__ \ "combinedNomenclatureCode").readNullable[String]).tupled.map {
+      case (Some(harmonizedSystemSubHeadingCode), combinedNomenclatureCode) =>
+        Some(CommodityCodeType04(harmonizedSystemSubHeadingCode, combinedNomenclatureCode))
+      case _ => None
+    }
+
 }
 
 object dangerousGoodsType01 {
 
-  def reads(index: Int): Reads[DangerousGoodsType01] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "unNumber").read[String]
-  )(DangerousGoodsType01.apply)
+  def reads(index: Int): Reads[DangerousGoodsType01] =
+    Reads.pure[BigInt](index).and((__ \ "unNumber").read[String])(DangerousGoodsType01.apply)
+
 }
 
 object goodsMeasureType04 {
 
-  implicit val reads: Reads[GoodsMeasureType04] = (
-    (__ \ "grossWeight").read[BigDecimal] and
-      (__ \ "netWeight").readNullable[BigDecimal] and
-      (__ \ "supplementaryUnits").readNullable[BigDecimal]
-  )(GoodsMeasureType04.apply)
+  implicit val reads: Reads[GoodsMeasureType04] =
+    (__ \ "grossWeight")
+      .read[BigDecimal]
+      .and((__ \ "netWeight").readNullable[BigDecimal])
+      .and((__ \ "supplementaryUnits").readNullable[BigDecimal])(GoodsMeasureType04.apply)
+
 }
 
 object packagingType01 {
 
-  def reads(index: Int): Reads[PackagingType01] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "packageType" \ "code").read[String] and
-      (__ \ "numberOfPackages").readNullable[BigInt] and
-      (__ \ "shippingMark").readNullable[String]
-  )(PackagingType01.apply)
+  def reads(index: Int): Reads[PackagingType01] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "packageType" \ "code").read[String])
+      .and((__ \ "numberOfPackages").readNullable[BigInt])
+      .and((__ \ "shippingMark").readNullable[String])(PackagingType01.apply)
+
 }
 
 object documentType {
@@ -519,10 +551,10 @@ object documentType {
   private val previousType = "previousDocumentType"
 
   private val typeReads: Reads[String] =
-    (__ \ genericType \ "type").read[String] orElse (__ \ previousType \ "type").read[String]
+    (__ \ genericType \ "type").read[String].orElse((__ \ previousType \ "type").read[String])
 
   val codeReads: Reads[String] =
-    (__ \ genericType \ "code").read[String] orElse (__ \ previousType \ "code").read[String]
+    (__ \ genericType \ "code").read[String].orElse((__ \ previousType \ "code").read[String])
 
   implicit class RichDocumentJsValue(document: JsValue) {
 
@@ -552,93 +584,103 @@ object documentType {
 
       itemDocuments.exists(areDocumentsEqual)
     }
+
   }
+
 }
 
 object previousDocumentType08 {
 
-  def reads(goodsItemNumber: Int, documentIndex: Int): Reads[PreviousDocumentType08] = (
-    Reads.pure[BigInt](documentIndex) and
-      documentType.codeReads and
-      (__ \ "details" \ "documentReferenceNumber").read[String] and
-      Reads.pure[BigInt](goodsItemNumber).map(Some(_)) and
-      (__ \ "details" \ "packageType" \ "code").readNullable[String] and
-      (__ \ "details" \ "numberOfPackages").readNullable[BigInt] and
-      (__ \ "details" \ "metric" \ "code").readNullable[String] and
-      (__ \ "details" \ "quantity").readNullable[BigDecimal] and
-      (__ \ "details" \ "additionalInformation").readNullable[String]
-  )(PreviousDocumentType08.apply)
+  def reads(goodsItemNumber: Int, documentIndex: Int): Reads[PreviousDocumentType08] =
+    Reads
+      .pure[BigInt](documentIndex)
+      .and(documentType.codeReads)
+      .and((__ \ "details" \ "documentReferenceNumber").read[String])
+      .and(Reads.pure[BigInt](goodsItemNumber).map(Some(_)))
+      .and((__ \ "details" \ "packageType" \ "code").readNullable[String])
+      .and((__ \ "details" \ "numberOfPackages").readNullable[BigInt])
+      .and((__ \ "details" \ "metric" \ "code").readNullable[String])
+      .and((__ \ "details" \ "quantity").readNullable[BigDecimal])
+      .and((__ \ "details" \ "additionalInformation").readNullable[String])(PreviousDocumentType08.apply)
+
 }
 
 object previousDocumentType05 {
 
-  def reads(index: Int): Reads[PreviousDocumentType05] = (
-    Reads.pure[BigInt](index) and
-      documentType.codeReads and
-      (__ \ "details" \ "documentReferenceNumber").read[String] and
-      (__ \ "details" \ "additionalInformation").readNullable[String]
-  )(PreviousDocumentType05.apply)
+  def reads(index: Int): Reads[PreviousDocumentType05] =
+    Reads
+      .pure[BigInt](index)
+      .and(documentType.codeReads)
+      .and((__ \ "details" \ "documentReferenceNumber").read[String])
+      .and((__ \ "details" \ "additionalInformation").readNullable[String])(PreviousDocumentType05.apply)
+
 }
 
 object previousDocumentType06 {
 
-  def reads(index: Int): Reads[PreviousDocumentType06] = (
-    Reads.pure[BigInt](index) and
-      documentType.codeReads and
-      (__ \ "details" \ "documentReferenceNumber").read[String] and
-      (__ \ "details" \ "additionalInformation").readNullable[String]
-  )(PreviousDocumentType06.apply)
+  def reads(index: Int): Reads[PreviousDocumentType06] =
+    Reads
+      .pure[BigInt](index)
+      .and(documentType.codeReads)
+      .and((__ \ "details" \ "documentReferenceNumber").read[String])
+      .and((__ \ "details" \ "additionalInformation").readNullable[String])(PreviousDocumentType06.apply)
+
 }
 
 object additionalReferenceType02 {
 
-  def reads(index: Int): Reads[AdditionalReferenceType02] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "type" \ "documentType").read[String] and
-      (__ \ "additionalReferenceNumber").readNullable[String]
-  )(AdditionalReferenceType02.apply)
+  def reads(index: Int): Reads[AdditionalReferenceType02] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "type" \ "documentType").read[String])
+      .and((__ \ "additionalReferenceNumber").readNullable[String])(AdditionalReferenceType02.apply)
+
 }
 
 object supportingDocumentType03 {
 
-  def reads(index: Int): Reads[SupportingDocumentType03] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "type" \ "code").read[String] and
-      (__ \ "details" \ "documentReferenceNumber").read[String] and
-      (__ \ "details" \ "lineItemNumber").readNullable[BigInt] and
-      (__ \ "details" \ "additionalInformation").readNullable[String]
-  )(SupportingDocumentType03.apply)
+  def reads(index: Int): Reads[SupportingDocumentType03] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "type" \ "code").read[String])
+      .and((__ \ "details" \ "documentReferenceNumber").read[String])
+      .and((__ \ "details" \ "lineItemNumber").readNullable[BigInt])
+      .and((__ \ "details" \ "additionalInformation").readNullable[String])(SupportingDocumentType03.apply)
+
 }
 
 object transportDocumentType01 {
 
-  def reads(index: Int): Reads[TransportDocumentType01] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "type" \ "code").read[String] and
-      (__ \ "details" \ "documentReferenceNumber").read[String]
-  )(TransportDocumentType01.apply)
+  def reads(index: Int): Reads[TransportDocumentType01] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "type" \ "code").read[String])
+      .and((__ \ "details" \ "documentReferenceNumber").read[String])(TransportDocumentType01.apply)
+
 }
 
 object additionalReferenceType01 {
 
-  def reads(index: Int): Reads[AdditionalReferenceType01] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "additionalReference" \ "documentType").read[String] and
-      (__ \ "additionalReferenceNumber").readNullable[String]
-  )(AdditionalReferenceType01.apply)
+  def reads(index: Int): Reads[AdditionalReferenceType01] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "additionalReference" \ "documentType").read[String])
+      .and((__ \ "additionalReferenceNumber").readNullable[String])(AdditionalReferenceType01.apply)
+
 }
 
 object additionalInformationType02 {
 
-  def itemReads(index: Int): Reads[AdditionalInformationType02] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "additionalInformationType" \ "code").read[String] and
-      (__ \ "additionalInformation").readNullable[String]
-  )(AdditionalInformationType02.apply)
+  def itemReads(index: Int): Reads[AdditionalInformationType02] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "additionalInformationType" \ "code").read[String])
+      .and((__ \ "additionalInformation").readNullable[String])(AdditionalInformationType02.apply)
 
-  def consignmentReads(index: Int): Reads[AdditionalInformationType02] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "type" \ "code").read[String] and
-      (__ \ "text").readNullable[String]
-  )(AdditionalInformationType02.apply)
+  def consignmentReads(index: Int): Reads[AdditionalInformationType02] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "type" \ "code").read[String])
+      .and((__ \ "text").readNullable[String])(AdditionalInformationType02.apply)
+
 }
