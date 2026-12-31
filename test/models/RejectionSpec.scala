@@ -29,221 +29,204 @@ class RejectionSpec extends SpecBase with ScalaCheckPropertyChecks {
 
     "deserialise" when {
 
-      "IE055 rejection" in {
-        forAll(Gen.alphaNumStr) {
-          departureId =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "departureId" : "$departureId",
-                 |  "type" : "IE055"
-                 |}
-                 |""".stripMargin)
+      "IE055 rejection" in
+        forAll(Gen.alphaNumStr) { departureId =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "departureId" : "$departureId",
+                                   |  "type" : "IE055"
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[Rejection].get
+          val result = json.validate[Rejection].get
 
-            result shouldEqual IE055Rejection(departureId)
+          result shouldEqual IE055Rejection(departureId)
         }
-      }
 
       "IE056 rejection" when {
 
         "013 business rejection type" when {
-          "error pointers is not empty" in {
-            forAll(Gen.alphaNumStr) {
-              departureId =>
-                val json = Json.parse(s"""
-                     |{
-                     |  "departureId" : "$departureId",
-                     |  "type" : "IE056",
-                     |  "businessRejectionType" : "013",
-                     |  "errorPointers" : [
-                     |    "foo",
-                     |    "bar"
-                     |  ]
-                     |}
-                     |""".stripMargin)
+          "error pointers is not empty" in
+            forAll(Gen.alphaNumStr) { departureId =>
+              val json = Json.parse(s"""
+                                       |{
+                                       |  "departureId" : "$departureId",
+                                       |  "type" : "IE056",
+                                       |  "businessRejectionType" : "013",
+                                       |  "errorPointers" : [
+                                       |    "foo",
+                                       |    "bar"
+                                       |  ]
+                                       |}
+                                       |""".stripMargin)
 
-                val result = json.validate[Rejection].get
+              val result = json.validate[Rejection].get
 
-                result shouldEqual IE056Rejection(
-                  departureId,
-                  AmendmentRejection,
-                  Seq(
-                    XPath("foo"),
-                    XPath("bar")
-                  )
+              result shouldEqual IE056Rejection(
+                departureId,
+                AmendmentRejection,
+                Seq(
+                  XPath("foo"),
+                  XPath("bar")
                 )
+              )
             }
-          }
 
-          "error pointers is empty" in {
-            forAll(Gen.alphaNumStr) {
-              departureId =>
-                val json = Json.parse(s"""
-                     |{
-                     |  "departureId" : "$departureId",
-                     |  "type" : "IE056",
-                     |  "businessRejectionType" : "013",
-                     |  "errorPointers" : []
-                     |}
-                     |""".stripMargin)
+          "error pointers is empty" in
+            forAll(Gen.alphaNumStr) { departureId =>
+              val json = Json.parse(s"""
+                                       |{
+                                       |  "departureId" : "$departureId",
+                                       |  "type" : "IE056",
+                                       |  "businessRejectionType" : "013",
+                                       |  "errorPointers" : []
+                                       |}
+                                       |""".stripMargin)
 
-                val result = json.validate[Rejection].get
+              val result = json.validate[Rejection].get
 
-                result shouldEqual IE056Rejection(
-                  departureId,
-                  AmendmentRejection,
-                  Seq()
-                )
+              result shouldEqual IE056Rejection(
+                departureId,
+                AmendmentRejection,
+                Seq()
+              )
             }
-          }
         }
 
         "015 business rejection type" when {
-          "error pointers is not empty" in {
-            forAll(Gen.alphaNumStr) {
-              departureId =>
-                val json = Json.parse(s"""
-                     |{
-                     |  "departureId" : "$departureId",
-                     |  "type" : "IE056",
-                     |  "businessRejectionType" : "015",
-                     |  "errorPointers" : [
-                     |    "foo",
-                     |    "bar"
-                     |  ]
-                     |}
-                     |""".stripMargin)
+          "error pointers is not empty" in
+            forAll(Gen.alphaNumStr) { departureId =>
+              val json = Json.parse(s"""
+                                       |{
+                                       |  "departureId" : "$departureId",
+                                       |  "type" : "IE056",
+                                       |  "businessRejectionType" : "015",
+                                       |  "errorPointers" : [
+                                       |    "foo",
+                                       |    "bar"
+                                       |  ]
+                                       |}
+                                       |""".stripMargin)
 
-                val result = json.validate[Rejection].get
+              val result = json.validate[Rejection].get
 
-                result shouldEqual IE056Rejection(
-                  departureId,
-                  DeclarationRejection,
-                  Seq(
-                    XPath("foo"),
-                    XPath("bar")
-                  )
+              result shouldEqual IE056Rejection(
+                departureId,
+                DeclarationRejection,
+                Seq(
+                  XPath("foo"),
+                  XPath("bar")
                 )
+              )
             }
-          }
 
-          "error pointers is empty" in {
-            forAll(Gen.alphaNumStr) {
-              departureId =>
-                val json = Json.parse(s"""
-                     |{
-                     |  "departureId" : "$departureId",
-                     |  "type" : "IE056",
-                     |  "businessRejectionType" : "015",
-                     |  "errorPointers" : []
-                     |}
-                     |""".stripMargin)
+          "error pointers is empty" in
+            forAll(Gen.alphaNumStr) { departureId =>
+              val json = Json.parse(s"""
+                                       |{
+                                       |  "departureId" : "$departureId",
+                                       |  "type" : "IE056",
+                                       |  "businessRejectionType" : "015",
+                                       |  "errorPointers" : []
+                                       |}
+                                       |""".stripMargin)
 
-                val result = json.validate[Rejection].get
+              val result = json.validate[Rejection].get
 
-                result shouldEqual IE056Rejection(
-                  departureId,
-                  DeclarationRejection,
-                  Seq()
-                )
+              result shouldEqual IE056Rejection(
+                departureId,
+                DeclarationRejection,
+                Seq()
+              )
             }
-          }
         }
       }
 
       "IE022 rejection" when {
 
-        "error pointers is not empty" in {
-          forAll(Gen.alphaNumStr) {
-            departureId =>
-              val json = Json.parse(s"""
-                     |{
-                     |  "departureId" : "$departureId",
-                     |  "type" : "IE022",
-                     |  "errorPointers" : [
-                     |    "foo",
-                     |    "bar"
-                     |  ]
-                     |}
-                     |""".stripMargin)
+        "error pointers is not empty" in
+          forAll(Gen.alphaNumStr) { departureId =>
+            val json = Json.parse(s"""
+                                     |{
+                                     |  "departureId" : "$departureId",
+                                     |  "type" : "IE022",
+                                     |  "errorPointers" : [
+                                     |    "foo",
+                                     |    "bar"
+                                     |  ]
+                                     |}
+                                     |""".stripMargin)
 
-              val result = json.validate[Rejection].get
+            val result = json.validate[Rejection].get
 
-              result shouldEqual IE022Rejection(
-                departureId,
-                Seq(
-                  Some(XPath("foo")),
-                  Some(XPath("bar"))
-                )
+            result shouldEqual IE022Rejection(
+              departureId,
+              Seq(
+                Some(XPath("foo")),
+                Some(XPath("bar"))
               )
+            )
           }
-        }
 
-        "error pointers is empty" in {
-          forAll(Gen.alphaNumStr) {
-            departureId =>
-              val json = Json.parse(s"""
-                     |{
-                     |  "departureId" : "$departureId",
-                     |  "type" : "IE022",
-                     |  "errorPointers" : []
-                     |}
-                     |""".stripMargin)
+        "error pointers is empty" in
+          forAll(Gen.alphaNumStr) { departureId =>
+            val json = Json.parse(s"""
+                                     |{
+                                     |  "departureId" : "$departureId",
+                                     |  "type" : "IE022",
+                                     |  "errorPointers" : []
+                                     |}
+                                     |""".stripMargin)
 
-              val result = json.validate[Rejection].get
+            val result = json.validate[Rejection].get
 
-              result shouldEqual IE022Rejection(
-                departureId,
-                Seq()
-              )
+            result shouldEqual IE022Rejection(
+              departureId,
+              Seq()
+            )
           }
-        }
       }
     }
 
     "fail to deserialise" when {
-      "rejection type is not recognised" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (departureId, invalidRejectionType) =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "departureId" : "$departureId",
-                 |  "type" : "$invalidRejectionType",
-                 |  "businessRejectionType" : "015",
-                 |  "errorPointers" : [
-                 |    "foo",
-                 |    "bar"
-                 |  ]
-                 |}
-                 |""".stripMargin)
+      "rejection type is not recognised" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (departureId, invalidRejectionType) =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "departureId" : "$departureId",
+                                   |  "type" : "$invalidRejectionType",
+                                   |  "businessRejectionType" : "015",
+                                   |  "errorPointers" : [
+                                   |    "foo",
+                                   |    "bar"
+                                   |  ]
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[Rejection]
+          val result = json.validate[Rejection]
 
-            result shouldBe a[JsError]
+          result shouldBe a[JsError]
         }
-      }
 
-      "business rejection type is not recognised" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (departureId, invalidBusinessRejectionTypeType) =>
-            val json = Json.parse(s"""
-                 |{
-                 |  "departureId" : "$departureId",
-                 |  "type" : "IE056",
-                 |  "businessRejectionType" : "$invalidBusinessRejectionTypeType",
-                 |  "errorPointers" : [
-                 |    "foo",
-                 |    "bar"
-                 |  ]
-                 |}
-                 |""".stripMargin)
+      "business rejection type is not recognised" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (departureId, invalidBusinessRejectionTypeType) =>
+          val json = Json.parse(s"""
+                                   |{
+                                   |  "departureId" : "$departureId",
+                                   |  "type" : "IE056",
+                                   |  "businessRejectionType" : "$invalidBusinessRejectionTypeType",
+                                   |  "errorPointers" : [
+                                   |    "foo",
+                                   |    "bar"
+                                   |  ]
+                                   |}
+                                   |""".stripMargin)
 
-            val result = json.validate[Rejection]
+          val result = json.validate[Rejection]
 
-            result shouldBe a[JsError]
+          result shouldBe a[JsError]
         }
-      }
     }
   }
+
 }

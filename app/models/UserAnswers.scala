@@ -23,11 +23,11 @@ import java.time.Instant
 import java.util.UUID
 
 final case class UserAnswers(
-  metadata: Metadata,
-  createdAt: Instant,
-  lastUpdated: Instant,
-  id: UUID,
-  departureId: Option[String] = None
+    metadata: Metadata,
+    createdAt: Instant,
+    lastUpdated: Instant,
+    id: UUID,
+    departureId: Option[String] = None
 ) {
 
   val lrn: String        = metadata.lrn
@@ -47,6 +47,7 @@ final case class UserAnswers(
 
   def updateLrn(lrn: String): UserAnswers =
     this.copy(metadata = metadata.updateLrn(lrn))
+
 }
 
 object UserAnswers {
@@ -75,8 +76,7 @@ object UserAnswers {
         update <- pick match {
           case Some(array) =>
             __.json.update(
-              (__ \ path).json.prune andThen
-                (__ \ path \ path).json.put(array)
+              (__ \ path).json.prune.andThen((__ \ path \ path).json.put(array))
             )
           case _ =>
             doNothing()
@@ -88,9 +88,11 @@ object UserAnswers {
         pick <- (__ \ addAnotherPath).readNullable[JsBoolean]
         update <- pick match {
           case Some(bool) =>
-            __.json.update(
-              (__ \ arrayPath \ addAnotherPath).json.put(bool)
-            ) andThen (__ \ addAnotherPath).json.prune
+            __.json
+              .update(
+                (__ \ arrayPath \ addAnotherPath).json.put(bool)
+              )
+              .andThen((__ \ addAnotherPath).json.prune)
           case _ =>
             doNothing()
         }
@@ -101,39 +103,33 @@ object UserAnswers {
 
     metadata.data
       .transform(
-        updateArray("items") andThen
-          updateArray("guaranteeDetails") andThen
-          updateAddAnother("items", addAnotherItem) andThen
-          updateAddAnother("guaranteeDetails", addAnotherGuarantee)
+        updateArray("items")
+          .andThen(updateArray("guaranteeDetails"))
+          .andThen(updateAddAnother("items", addAnotherItem))
+          .andThen(updateAddAnother("guaranteeDetails", addAnotherGuarantee))
       )
-      .map {
-        data =>
-          metadata.copy(
-            data = data,
-            tasks = metadata.tasks.removed(s".$addAnotherItem").removed(s".$addAnotherGuarantee")
-          )
+      .map { data =>
+        metadata.copy(
+          data = data,
+          tasks = metadata.tasks.removed(s".$addAnotherItem").removed(s".$addAnotherGuarantee")
+        )
       }
       .getOrElse(metadata)
   }
 
   private def reads(implicit instantReads: Reads[Instant], metaDataReads: Reads[Metadata]): Reads[UserAnswers] =
-    (
-      __.read[Metadata].map(updateMetadata) and
-        (__ \ "createdAt").read[Instant] and
-        (__ \ "lastUpdated").read[Instant] and
-        (__ \ "_id").read[UUID] and
-        (__ \ "departureId").readNullable[String]
-    )(UserAnswers.apply)
+    __.read[Metadata]
+      .map(updateMetadata)
+      .and((__ \ "createdAt").read[Instant])
+      .and((__ \ "lastUpdated").read[Instant])
+      .and((__ \ "_id").read[UUID])
+      .and((__ \ "departureId").readNullable[String])(UserAnswers.apply)
 
   private def writes(implicit instantWrites: Writes[Instant], metaDataWrites: Writes[Metadata]): Writes[UserAnswers] =
-    (
-      __.write[Metadata] and
-        (__ \ "createdAt").write[Instant] and
-        (__ \ "lastUpdated").write[Instant] and
-        (__ \ "_id").write[UUID] and
-        (__ \ "departureId").writeNullable[String]
-    )(
-      ua => Tuple.fromProductTyped(ua)
-    )
+    __.write[Metadata]
+      .and((__ \ "createdAt").write[Instant])
+      .and((__ \ "lastUpdated").write[Instant])
+      .and((__ \ "_id").write[UUID])
+      .and((__ \ "departureId").writeNullable[String])(ua => Tuple.fromProductTyped(ua))
 
 }

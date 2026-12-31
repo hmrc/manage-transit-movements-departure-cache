@@ -30,8 +30,8 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class AuthenticateAction @Inject() (
-  override val authConnector: AuthConnector,
-  appConfig: AppConfig
+    override val authConnector: AuthConnector,
+    appConfig: AppConfig
 )(implicit val executionContext: ExecutionContext)
     extends ActionRefiner[Request, AuthenticatedRequest]
     with AuthorisedFunctions
@@ -39,14 +39,13 @@ class AuthenticateAction @Inject() (
 
   override protected def refine[A](request: Request[A]): Future[Either[Result, AuthenticatedRequest[A]]] = {
     implicit val hc: HeaderCarrier = HeaderCarrierConverter.fromRequest(request)
-    authorised(Enrolment(appConfig.enrolmentKey)).retrieve(Retrievals.authorisedEnrolments) {
-      enrolments =>
-        (for {
-          enrolment  <- enrolments.getEnrolment(appConfig.enrolmentKey)
-          identifier <- enrolment.getIdentifier(appConfig.enrolmentIdentifier)
-        } yield Future.successful(Right(AuthenticatedRequest(request, identifier.value)))).getOrElse {
-          Future.failed(InsufficientEnrolments(s"Unable to retrieve ${appConfig.enrolmentKey} enrolment"))
-        }
+    authorised(Enrolment(appConfig.enrolmentKey)).retrieve(Retrievals.authorisedEnrolments) { enrolments =>
+      (for {
+        enrolment  <- enrolments.getEnrolment(appConfig.enrolmentKey)
+        identifier <- enrolment.getIdentifier(appConfig.enrolmentIdentifier)
+      } yield Future.successful(Right(AuthenticatedRequest(request, identifier.value)))).getOrElse {
+        Future.failed(InsufficientEnrolments(s"Unable to retrieve ${appConfig.enrolmentKey} enrolment"))
+      }
     }
   }.recover {
     case e: InsufficientEnrolments =>
@@ -56,4 +55,5 @@ class AuthenticateAction @Inject() (
       logger.warn("Failed to authorise", e)
       Left(Unauthorized)
   }
+
 }

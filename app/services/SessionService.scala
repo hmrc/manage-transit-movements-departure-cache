@@ -24,23 +24,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class SessionService @Inject() (
-  mc: MongoComponent,
-  lockRepository: LockRepository,
-  cacheRepository: CacheRepository
+    mc: MongoComponent,
+    lockRepository: LockRepository,
+    cacheRepository: CacheRepository
 )(implicit ec: ExecutionContext)
     extends Transactions {
 
   override protected def mongoComponent: MongoComponent = mc
 
-  implicit private val tc: TransactionConfiguration = TransactionConfiguration.strict
+  private implicit val tc: TransactionConfiguration = TransactionConfiguration.strict
 
   def deleteUserAnswersAndLocks(eoriNumber: String, lrn: String): Future[Unit] =
-    withSessionAndTransaction(
-      _ =>
-        for {
-          documentRemoval <- cacheRepository.remove(lrn, eoriNumber)
-          lockRemoval     <- lockRepository.unlock(eoriNumber, lrn)
-          if documentRemoval && lockRemoval
-        } yield ()
+    withSessionAndTransaction(_ =>
+      for {
+        documentRemoval <- cacheRepository.remove(lrn, eoriNumber)
+        lockRemoval     <- lockRepository.unlock(eoriNumber, lrn)
+        if documentRemoval && lockRemoval
+      } yield ()
     )
+
 }

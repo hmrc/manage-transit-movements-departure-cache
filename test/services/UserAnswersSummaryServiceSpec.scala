@@ -40,7 +40,12 @@ class UserAnswersSummaryServiceSpec extends SpecBase {
       val id3 = UUID.randomUUID()
 
       val userAnswers1 = UserAnswers(Metadata("AB123", eoriNumber, SubmissionState.NotSubmitted), now, now, id1)
-      val userAnswers2 = UserAnswers(Metadata("CD123", eoriNumber, SubmissionState.Submitted), now.minus(1, DAYS), now.minus(1, DAYS), id2)
+      val userAnswers2 = UserAnswers(
+        Metadata("CD123", eoriNumber, SubmissionState.Submitted),
+        now.minus(1, DAYS),
+        now.minus(1, DAYS),
+        id2
+      )
       val userAnswers3 = UserAnswers(Metadata("EF123", eoriNumber, SubmissionState.NotSubmitted), now, now, id3)
 
       val userAnswersSummary = UserAnswersSummary(eoriNumber, Seq(userAnswers1, userAnswers2, userAnswers3), 3, 3)
@@ -97,4 +102,5 @@ class UserAnswersSummaryServiceSpec extends SpecBase {
       service.toHateoas(userAnswersSummary) shouldEqual expectedResult
     }
   }
+
 }

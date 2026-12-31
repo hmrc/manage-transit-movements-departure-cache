@@ -35,28 +35,28 @@ class RepresentativeSpec extends SpecBase {
           "there is a contact person" in {
 
             val json: JsValue = Json.parse(s"""
-                |{
-                |  "_id" : "$uuid",
-                |  "lrn" : "$lrn",
-                |  "eoriNumber" : "$eoriNumber",
-                |  "isSubmitted" : "notSubmitted",
-                |  "data" : {
-                |    "traderDetails" : {
-                |      "actingAsRepresentative" : true,
-                |      "representative" : {
-                |        "eori" : "GB123456789000",
-                |        "addDetails" : true,
-                |        "name" : "Jack",
-                |        "telephoneNumber" : "+44 808 157 0192"
-                |      }
-                |    }
-                |  },
-                |  "tasks" : {},
-                |  "createdAt" : "2022-09-05T15:58:44.188Z",
-                |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-                |  "isTransitional": false
-                |}
-                |""".stripMargin)
+                                              |{
+                                              |  "_id" : "$uuid",
+                                              |  "lrn" : "$lrn",
+                                              |  "eoriNumber" : "$eoriNumber",
+                                              |  "isSubmitted" : "notSubmitted",
+                                              |  "data" : {
+                                              |    "traderDetails" : {
+                                              |      "actingAsRepresentative" : true,
+                                              |      "representative" : {
+                                              |        "eori" : "GB123456789000",
+                                              |        "addDetails" : true,
+                                              |        "name" : "Jack",
+                                              |        "telephoneNumber" : "+44 808 157 0192"
+                                              |      }
+                                              |    }
+                                              |  },
+                                              |  "tasks" : {},
+                                              |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                              |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                              |  "isTransitional": false
+                                              |}
+                                              |""".stripMargin)
 
             val uA: UserAnswers = json.as[UserAnswers]
 
@@ -80,26 +80,26 @@ class RepresentativeSpec extends SpecBase {
           "there is not a contact person" in {
 
             val json: JsValue = Json.parse(s"""
-                |{
-                |  "_id" : "$uuid",
-                |  "lrn" : "$lrn",
-                |  "eoriNumber" : "$eoriNumber",
-                |  "isSubmitted" : "notSubmitted",
-                |  "data" : {
-                |    "traderDetails" : {
-                |      "actingAsRepresentative" : true,
-                |      "representative" : {
-                |        "eori" : "GB123456789000",
-                |        "addDetails" : false
-                |      }
-                |    }
-                |  },
-                |  "tasks" : {},
-                |  "createdAt" : "2022-09-05T15:58:44.188Z",
-                |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-                |  "isTransitional": false
-                |}
-                |""".stripMargin)
+                                              |{
+                                              |  "_id" : "$uuid",
+                                              |  "lrn" : "$lrn",
+                                              |  "eoriNumber" : "$eoriNumber",
+                                              |  "isSubmitted" : "notSubmitted",
+                                              |  "data" : {
+                                              |    "traderDetails" : {
+                                              |      "actingAsRepresentative" : true,
+                                              |      "representative" : {
+                                              |        "eori" : "GB123456789000",
+                                              |        "addDetails" : false
+                                              |      }
+                                              |    }
+                                              |  },
+                                              |  "tasks" : {},
+                                              |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                              |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                              |  "isTransitional": false
+                                              |}
+                                              |""".stripMargin)
 
             val uA: UserAnswers = json.as[UserAnswers]
 
@@ -118,22 +118,22 @@ class RepresentativeSpec extends SpecBase {
         "there is not a representative" in {
 
           val json: JsValue = Json.parse(s"""
-              |{
-              |  "_id" : "$uuid",
-              |  "lrn" : "$lrn",
-              |  "eoriNumber" : "$eoriNumber",
-              |  "isSubmitted" : "notSubmitted",
-              |  "data" : {
-              |    "traderDetails" : {
-              |      "actingAsRepresentative" : false
-              |    }
-              |  },
-              |  "tasks" : {},
-              |  "createdAt" : "2022-09-05T15:58:44.188Z",
-              |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-              |  "isTransitional": false
-              |}
-              |""".stripMargin)
+                                            |{
+                                            |  "_id" : "$uuid",
+                                            |  "lrn" : "$lrn",
+                                            |  "eoriNumber" : "$eoriNumber",
+                                            |  "isSubmitted" : "notSubmitted",
+                                            |  "data" : {
+                                            |    "traderDetails" : {
+                                            |      "actingAsRepresentative" : false
+                                            |    }
+                                            |  },
+                                            |  "tasks" : {},
+                                            |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                            |  "isTransitional": false
+                                            |}
+                                            |""".stripMargin)
 
           val uA: UserAnswers = json.as[UserAnswers]
 
@@ -144,4 +144,5 @@ class RepresentativeSpec extends SpecBase {
       }
     }
   }
+
 }

@@ -17,8 +17,8 @@
 package models
 
 case class UserAnswersSummary(
-  eoriNumber: String,
-  userAnswers: Seq[UserAnswers],
-  totalMovements: Int,
-  totalMatchingMovements: Int
+    eoriNumber: String,
+    userAnswers: Seq[UserAnswers],
+    totalMovements: Int,
+    totalMatchingMovements: Int
 )

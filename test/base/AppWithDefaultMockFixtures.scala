@@ -44,4 +44,5 @@ trait AppWithDefaultMockFixtures extends GuiceOneAppPerSuite with BeforeAndAfter
       .overrides(
         bind[AuthenticateActionProvider].toInstance(new FakeAuthenticateActionProvider(eoriNumber))
       )
+
 }

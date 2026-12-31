@@ -29,47 +29,49 @@ class AuthorisationsSpec extends SpecBase with ScalaCheckPropertyChecks {
     "transform is called" must {
 
       "convert to API format" in {
-        val json: JsValue = Json.parse(s"""
-            |{
-            |  "_id" : "$uuid",
-            |  "lrn" : "$lrn",
-            |  "eoriNumber" : "$eoriNumber",
-            |  "isSubmitted" : "notSubmitted",
-            |  "data" : {
-            |    "transportDetails" : {
-            |      "authorisationsAndLimit" : {
-            |        "authorisations" : [
-            |          {
-            |            "inferredAuthorisationType" : {
-            |              "code": "C524",
-            |              "description": "TRD - Authorisation to use transit declaration with a reduced dataset (Column 9e, Annex A of Delegated Regulation (EU) 2015/2446)"
-            |            },
-            |            "authorisationReferenceNumber" : "TRD1"
-            |          },
-            |          {
-            |            "authorisationType" : {
-            |              "code": "C523",
-            |              "description": "SSE - Authorisation for the use of seals of a special type (Column 9d, Annex A of Delegated Regulation (EU) 2015/2446)"
-            |            },
-            |            "authorisationReferenceNumber" : "SSE1"
-            |          },
-            |          {
-            |            "authorisationType" : {
-            |              "code": "C521",
-            |              "description": "ACR - Authorisation for the status of authorised consignor for Union transit (Column 9b, Annex A of Delegated Regulation (EU) 2015/2446)"
-            |            },
-            |            "authorisationReferenceNumber" : "ACR1"
-            |          }
-            |        ]
-            |      }
-            |    }
-            |  },
-            |  "tasks" : {},
-            |  "createdAt" : "2022-09-05T15:58:44.188Z",
-            |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-            |  "isTransitional": false
-            |}
-            |""".stripMargin)
+        val json: JsValue = Json.parse(
+          s"""
+             |{
+             |  "_id" : "$uuid",
+             |  "lrn" : "$lrn",
+             |  "eoriNumber" : "$eoriNumber",
+             |  "isSubmitted" : "notSubmitted",
+             |  "data" : {
+             |    "transportDetails" : {
+             |      "authorisationsAndLimit" : {
+             |        "authorisations" : [
+             |          {
+             |            "inferredAuthorisationType" : {
+             |              "code": "C524",
+             |              "description": "TRD - Authorisation to use transit declaration with a reduced dataset (Column 9e, Annex A of Delegated Regulation (EU) 2015/2446)"
+             |            },
+             |            "authorisationReferenceNumber" : "TRD1"
+             |          },
+             |          {
+             |            "authorisationType" : {
+             |              "code": "C523",
+             |              "description": "SSE - Authorisation for the use of seals of a special type (Column 9d, Annex A of Delegated Regulation (EU) 2015/2446)"
+             |            },
+             |            "authorisationReferenceNumber" : "SSE1"
+             |          },
+             |          {
+             |            "authorisationType" : {
+             |              "code": "C521",
+             |              "description": "ACR - Authorisation for the status of authorised consignor for Union transit (Column 9b, Annex A of Delegated Regulation (EU) 2015/2446)"
+             |            },
+             |            "authorisationReferenceNumber" : "ACR1"
+             |          }
+             |        ]
+             |      }
+             |    }
+             |  },
+             |  "tasks" : {},
+             |  "createdAt" : "2022-09-05T15:58:44.188Z",
+             |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+             |  "isTransitional": false
+             |}
+             |""".stripMargin
+        )
 
         val uA: UserAnswers = json.as[UserAnswers]
 
@@ -97,4 +99,5 @@ class AuthorisationsSpec extends SpecBase with ScalaCheckPropertyChecks {
       }
     }
   }
+
 }

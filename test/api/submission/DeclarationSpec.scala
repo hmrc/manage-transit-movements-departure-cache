@@ -33,26 +33,23 @@ class DeclarationSpec extends SpecBase with ScalaCheckPropertyChecks with Genera
 
   "attributes" must {
     "assign phase ID" when {
-      "phase 5" in {
-        forAll(arbitrary[MESSAGESequence]) {
-          messageSequence =>
-            when(mockHeader.message(any(), any())).thenReturn(messageSequence)
+      "phase 5" in
+        forAll(arbitrary[MESSAGESequence]) { messageSequence =>
+          when(mockHeader.message(any(), any())).thenReturn(messageSequence)
 
-            val result = service.attributes(Phase.Phase5)
-            result.keys.size shouldEqual 1
-            result.get("@PhaseID").value.value.toString shouldEqual "NCTS5.1"
+          val result = service.attributes(Phase.Phase5)
+          result.keys.size shouldEqual 1
+          result.get("@PhaseID").value.value.toString shouldEqual "NCTS5.1"
         }
-      }
 
-      "phase 6" in {
-        forAll(arbitrary[MESSAGESequence]) {
-          messageSequence =>
-            when(mockHeader.message(any(), any())).thenReturn(messageSequence)
-            val result = service.attributes(Phase.Phase6)
-            result.keys.size shouldEqual 1
-            result.get("@PhaseID").value.value.toString shouldEqual "NCTS6"
+      "phase 6" in
+        forAll(arbitrary[MESSAGESequence]) { messageSequence =>
+          when(mockHeader.message(any(), any())).thenReturn(messageSequence)
+          val result = service.attributes(Phase.Phase6)
+          result.keys.size shouldEqual 1
+          result.get("@PhaseID").value.value.toString shouldEqual "NCTS6"
         }
-      }
     }
   }
+
 }

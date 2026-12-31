@@ -24,8 +24,8 @@ import services.{DateTimeService, MessageIdentificationService}
 import javax.inject.Inject
 
 class Header @Inject() (
-  dateTimeService: DateTimeService,
-  messageIdentificationService: MessageIdentificationService
+    dateTimeService: DateTimeService,
+    messageIdentificationService: MessageIdentificationService
 ) {
 
   def message(uA: UserAnswers, messageType: MessageTypes): MESSAGESequence =
@@ -41,4 +41,5 @@ class Header @Inject() (
         )
       case _ => throw new Exception("Json did not contain office of departure ID")
     }
+
 }

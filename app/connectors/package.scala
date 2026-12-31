@@ -22,6 +22,7 @@ package object connectors {
 
     val rawHttpResponseHttpReads: HttpReads[HttpResponse] =
       (_: String, _: String, response: HttpResponse) => response
+
   }
 
 }

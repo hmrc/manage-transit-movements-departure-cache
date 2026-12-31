@@ -23,8 +23,8 @@ import java.time.{Clock, Duration, Instant, LocalDateTime}
 import javax.inject.Inject
 
 class DateTimeService @Inject() (
-  clock: Clock,
-  config: AppConfig
+    clock: Clock,
+    config: AppConfig
 ) {
 
   def now: LocalDateTime = LocalDateTime.now(clock)
@@ -35,4 +35,5 @@ class DateTimeService @Inject() (
 
   def expiresInDays(createdAt: Instant): Long =
     Duration.between(timestamp, createdAt.plus(config.mongoTtlInDays, DAYS)).toDays + 1
+
 }

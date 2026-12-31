@@ -29,7 +29,13 @@ import uk.gov.hmrc.http.HeaderCarrier
 import java.time.Instant
 import java.util.UUID
 
-trait SpecBase extends AnyWordSpec with Matchers with MockitoSugar with OptionValues with EitherValues with ScalaFutures {
+trait SpecBase
+    extends AnyWordSpec
+    with Matchers
+    with MockitoSugar
+    with OptionValues
+    with EitherValues
+    with ScalaFutures {
 
   val lrn        = "lrn"
   val eoriNumber = "eori"
@@ -37,9 +43,9 @@ trait SpecBase extends AnyWordSpec with Matchers with MockitoSugar with OptionVa
 
   implicit val hc: HeaderCarrier = HeaderCarrier()
 
-  val emptyMetadata: Metadata                      = Metadata(lrn, eoriNumber, SubmissionState.NotSubmitted)
-  val emptyUserAnswers: UserAnswers                = UserAnswers(emptyMetadata, Instant.now(), Instant.now(), UUID.randomUUID())
-  val departureId                                  = "departureId123"
+  val emptyMetadata: Metadata       = Metadata(lrn, eoriNumber, SubmissionState.NotSubmitted)
+  val emptyUserAnswers: UserAnswers = UserAnswers(emptyMetadata, Instant.now(), Instant.now(), UUID.randomUUID())
+  val departureId                   = "departureId123"
   val emptyUserAnswersWithDepartureId: UserAnswers = emptyUserAnswers.copy(departureId = Some(departureId))
 
   def fakeRequest: FakeRequest[AnyContent] = FakeRequest("", "")

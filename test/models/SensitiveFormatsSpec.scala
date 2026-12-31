@@ -110,4 +110,5 @@ class SensitiveFormatsSpec extends SpecBase with AppWithDefaultMockFixtures {
       }
     }
   }
+
 }

@@ -24,29 +24,27 @@ import play.api.libs.json.{JsValue, Json}
 
 class DepartureSpec extends SpecBase with ScalaCheckPropertyChecks with Generators {
 
-  "must deserialise" in {
+  "must deserialise" in
+    forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (departureId, lrn) =>
+      val json: JsValue = Json.parse(s"""
+                                        |{
+                                        |  "_links": {
+                                        |    "messages": {
+                                        |      "href": "/customs/transits/movements/departures/6365135ba5e821ee/messages"
+                                        |    }
+                                        |  },
+                                        |  "id": "$departureId",
+                                        |  "movementReferenceNumber": "27WF9X1FQ9RCKN0TM3",
+                                        |  "localReferenceNumber": "$lrn",
+                                        |  "created": "2022-11-04T13:36:52.332Z",
+                                        |  "updated": "2022-11-04T13:36:52.332Z",
+                                        |  "enrollmentEORINumber": "9999912345",
+                                        |  "movementEORINumber": "GB1234567890"
+                                        |}
+                                        |""".stripMargin)
 
-    forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-      (departureId, lrn) =>
-        val json: JsValue = Json.parse(s"""
-            |{
-            |  "_links": {
-            |    "messages": {
-            |      "href": "/customs/transits/movements/departures/6365135ba5e821ee/messages"
-            |    }
-            |  },
-            |  "id": "$departureId",
-            |  "movementReferenceNumber": "27WF9X1FQ9RCKN0TM3",
-            |  "localReferenceNumber": "$lrn",
-            |  "created": "2022-11-04T13:36:52.332Z",
-            |  "updated": "2022-11-04T13:36:52.332Z",
-            |  "enrollmentEORINumber": "9999912345",
-            |  "movementEORINumber": "GB1234567890"
-            |}
-            |""".stripMargin)
-
-        val result = json.as[Departure]
-        result shouldEqual Departure(departureId, lrn)
+      val result = json.as[Departure]
+      result shouldEqual Departure(departureId, lrn)
     }
-  }
+
 }

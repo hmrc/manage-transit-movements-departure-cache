@@ -24,4 +24,5 @@ trait CacheRepositorySpecBase extends RepositorySpecBase with DefaultPlayMongoRe
 
   override protected val repository: CacheRepository =
     app.injector.instanceOf[CacheRepository]
+
 }

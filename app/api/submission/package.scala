@@ -39,10 +39,10 @@ package object submission {
   lazy val transportDetailsAdditionalInformationPath: JsPath = transportDetailsPath \ "additionalInformation"
   lazy val transportDetailsAdditionalReferencePath: JsPath   = transportDetailsPath \ "additionalReference"
   lazy val preRequisitesPath: JsPath                         = transportDetailsPath \ "preRequisites"
-  lazy val authorisationsPath: JsPath                        = transportDetailsPath \ "authorisationsAndLimit" \ "authorisations"
-  lazy val transportMeansPath: JsPath                        = transportDetailsPath \ "transportMeans"
-  lazy val equipmentsAndChargesPath: JsPath                  = transportDetailsPath \ "equipmentsAndCharges"
-  lazy val equipmentsPath: JsPath                            = equipmentsAndChargesPath \ "equipments"
+  lazy val authorisationsPath: JsPath       = transportDetailsPath \ "authorisationsAndLimit" \ "authorisations"
+  lazy val transportMeansPath: JsPath       = transportDetailsPath \ "transportMeans"
+  lazy val equipmentsAndChargesPath: JsPath = transportDetailsPath \ "equipmentsAndCharges"
+  lazy val equipmentsPath: JsPath           = equipmentsAndChargesPath \ "equipments"
 
   lazy val guaranteesPath: JsPath = __ \ "guaranteeDetails" \ "guaranteeDetails"
 
@@ -72,12 +72,11 @@ package object submission {
       path.readWithDefault[Seq[T]](Nil) {
         case JsArray(values) =>
           JsSuccess {
-            val nestedValues = values.foldLeft[Seq[Seq[JsValue]]](Nil) {
-              (acc, value) =>
-                value.transform((__ \ subPath).json.pick) match {
-                  case JsSuccess(JsArray(values), _) => acc :+ values.toSeq
-                  case _                             => acc
-                }
+            val nestedValues = values.foldLeft[Seq[Seq[JsValue]]](Nil) { (acc, value) =>
+              value.transform((__ \ subPath).json.pick) match {
+                case JsSuccess(JsArray(values), _) => acc :+ values.toSeq
+                case _                             => acc
+              }
             }
 
             val commonValues = if (nestedValues.nonEmpty) {
@@ -90,6 +89,7 @@ package object submission {
           }
         case _ => throw new Exception(s"$path did not contain an array")
       }
+
   }
 
   implicit class RichJsArray(arr: JsArray) {
@@ -106,36 +106,28 @@ package object submission {
 
     def mapWithSequenceNumber[T](f: (JsValue, Int) => T): Seq[T] =
       values.mapWithSequenceNumber(f)
+
   }
 
   implicit class RichJsValues(values: Seq[JsValue]) {
 
     def flatMapWithSequenceNumber[T](f: (JsValue, Int) => Option[T]): Seq[T] =
-      values.zipWithSequenceNumber.flatMap {
-        case (value, index) => f(value, index)
-      }
+      values.zipWithSequenceNumber.flatMap { case (value, index) => f(value, index) }
 
     def mapWithSequenceNumber[T](f: (JsValue, Int) => T): Seq[T] =
-      values.zipWithSequenceNumber.map {
-        case (value, index) => f(value, index)
-      }
+      values.zipWithSequenceNumber.map { case (value, index) => f(value, index) }
 
     def readValuesAs[T](implicit reads: Int => Reads[T]): Seq[T] =
-      readFilteredValuesAs {
-        _ => true
-      }
+      readFilteredValuesAs(_ => true)
 
     def readFilteredValuesAs[T](f: JsValue => Boolean)(implicit reads: Int => Reads[T]): Seq[T] =
-      values.filter(f).flatMapWithSequenceNumber {
-        case (value, index) => value.asOpt[T](reads(index))
-      }
+      values.filter(f).flatMapWithSequenceNumber { case (value, index) => value.asOpt[T](reads(index)) }
+
   }
 
   implicit class RichSeq[T](seq: Seq[T]) {
 
-    def zipWithSequenceNumber: Seq[(T, Int)] = seq.zipWithIndex.map {
-      case (value, i) => (value, i + 1)
-    }
+    def zipWithSequenceNumber: Seq[(T, Int)] = seq.zipWithIndex.map { case (value, i) => (value, i + 1) }
   }
 
   implicit class RichIterable[A](iterable: Iterable[A]) {
@@ -143,22 +135,23 @@ package object submission {
     def groupByPreserveOrder[K](f: A => K): Seq[(K, Iterable[A])] = {
       val keys   = iterable.map(f).toSeq.distinct
       val groups = iterable.groupBy(f)
-      keys.map {
-        key => key -> groups(key)
-      }
+      keys.map(key => key -> groups(key))
     }
+
   }
 
   implicit class RichOptionalJsArray(arr: Option[JsArray]) {
 
     def readValuesAs[T](implicit reads: Int => Reads[T]): Seq[T] =
       arr.map(_.readValuesAs[T]).getOrElse(Nil)
+
   }
 
   implicit class RichOptionalJsObject(obj: Option[JsObject]) {
 
     def readValueAs[T](implicit reads: Reads[T]): Option[T] =
       obj.map(_.as[T])
+
   }
 
   implicit def boolToFlag(x: Option[Boolean]): Option[Flag] =

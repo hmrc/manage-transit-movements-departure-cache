@@ -19,7 +19,7 @@ package api.submission
 import generated._
 import models.UserAnswers
 import play.api.libs.functional.syntax._
-import play.api.libs.json.{__, JsArray, JsObject, Reads}
+import play.api.libs.json.{JsArray, JsObject, Reads, __}
 
 object CustomsOffices {
 
@@ -40,33 +40,40 @@ object CustomsOffices {
   def transformOfficeOfExit(uA: UserAnswers): Seq[CustomsOfficeOfExitForTransitDeclaredType02] = uA
     .get[JsArray](routeDetailsPath \ "exit" \ "officesOfExit")
     .readValuesAs[CustomsOfficeOfExitForTransitDeclaredType02](customsOfficeOfExitForTransitDeclaredType02.reads)
+
 }
 
 object customsOfficeOfDepartureType05 {
 
   implicit val reads: Reads[CustomsOfficeOfDepartureType05] =
     (__ \ "officeOfDeparture" \ "id").read[String].map(CustomsOfficeOfDepartureType05.apply)
+
 }
 
 object customsOfficeOfDestinationDeclaredType01 {
 
   implicit val reads: Reads[CustomsOfficeOfDestinationDeclaredType01] =
     (__ \ "officeOfDestination" \ "id").read[String].map(CustomsOfficeOfDestinationDeclaredType01.apply)
+
 }
 
 object customsOfficeOfTransitDeclaredType06 {
 
-  def reads(index: Int): Reads[CustomsOfficeOfTransitDeclaredType06] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "officeOfTransit" \ "id").read[String] and
-      (__ \ "arrivalDateTime").readNullable[String].map(stringToXMLGregorianCalendar)
-  )(CustomsOfficeOfTransitDeclaredType06.apply)
+  def reads(index: Int): Reads[CustomsOfficeOfTransitDeclaredType06] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "officeOfTransit" \ "id").read[String])
+      .and((__ \ "arrivalDateTime").readNullable[String].map(stringToXMLGregorianCalendar))(
+        CustomsOfficeOfTransitDeclaredType06.apply
+      )
+
 }
 
 object customsOfficeOfExitForTransitDeclaredType02 {
 
-  def reads(index: Int): Reads[CustomsOfficeOfExitForTransitDeclaredType02] = (
-    Reads.pure[BigInt](index) and
-      (__ \ "officeOfExit" \ "id").read[String]
-  )(CustomsOfficeOfExitForTransitDeclaredType02.apply)
+  def reads(index: Int): Reads[CustomsOfficeOfExitForTransitDeclaredType02] =
+    Reads
+      .pure[BigInt](index)
+      .and((__ \ "officeOfExit" \ "id").read[String])(CustomsOfficeOfExitForTransitDeclaredType02.apply)
+
 }

@@ -90,4 +90,5 @@ class SessionControllerSpec extends SpecBase with AppWithDefaultMockFixtures wit
       }
     }
   }
+
 }

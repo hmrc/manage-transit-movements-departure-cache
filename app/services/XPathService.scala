@@ -26,7 +26,7 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class XPathService @Inject() (
-  cacheRepository: CacheRepository
+    cacheRepository: CacheRepository
 )(implicit ec: ExecutionContext)
     extends Logging {
 
@@ -45,7 +45,11 @@ class XPathService @Inject() (
       _ && xPaths.exists(_.isAmendable)
     }
 
-  private def isDeclarationAmendmentAmendable(lrn: String, eoriNumber: String, xPaths: Seq[Option[XPath]]): Future[Boolean] =
+  private def isDeclarationAmendmentAmendable(
+      lrn: String,
+      eoriNumber: String,
+      xPaths: Seq[Option[XPath]]
+  ): Future[Boolean] =
     isDeclarationCached(lrn, eoriNumber).map {
       _ && xPaths.flatten.exists(_.isAmendable)
     }
@@ -80,7 +84,9 @@ class XPathService @Inject() (
         }
       case Rejection.IE022Rejection(departureId, errorPointers) =>
         // IE022 functional error does not contain errorPointer so hardcoded to always show Documents as Errored section
-        val tasks = userAnswers.metadata.tasks ++ errorPointers.flatten.toList.flatMap(_.taskError).toMap ++ Seq(Documents.taskError).toMap
+        val tasks = userAnswers.metadata.tasks ++ errorPointers.flatten.toList.flatMap(_.taskError).toMap ++ Seq(
+          Documents.taskError
+        ).toMap
         prepareForAmendment(userAnswers.updateTasks(tasks), departureId)
     }
 
@@ -88,4 +94,5 @@ class XPathService @Inject() (
     userAnswers
       .updateStatus(SubmissionState.Amendment)
       .updateDepartureId(departureId)
+
 }

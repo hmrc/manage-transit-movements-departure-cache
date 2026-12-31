@@ -29,30 +29,28 @@ import scala.util.control.NonFatal
 
 @Singleton()
 class SessionController @Inject() (
-  cc: ControllerComponents,
-  actions: Actions,
-  auditService: AuditService,
-  metricsService: MetricsService,
-  sessionService: SessionService
+    cc: ControllerComponents,
+    actions: Actions,
+    auditService: AuditService,
+    metricsService: MetricsService,
+    sessionService: SessionService
 )(implicit ec: ExecutionContext)
     extends BackendController(cc)
     with Logging {
 
-  def delete(lrn: String): Action[AnyContent] = actions.authenticate().async {
-    implicit request =>
-      sessionService
-        .deleteUserAnswersAndLocks(request.eoriNumber, lrn)
-        .map {
-          _ =>
-            val auditType = DepartureDraftDeleted
-            auditService.audit(auditType, lrn, request.eoriNumber)
-            metricsService.increment(auditType.name)
-            Ok
-        }
-        .recover {
-          case NonFatal(e) =>
-            logger.error("Failed to delete draft and locks", e)
-            InternalServerError
-        }
+  def delete(lrn: String): Action[AnyContent] = actions.authenticate().async { implicit request =>
+    sessionService
+      .deleteUserAnswersAndLocks(request.eoriNumber, lrn)
+      .map { _ =>
+        val auditType = DepartureDraftDeleted
+        auditService.audit(auditType, lrn, request.eoriNumber)
+        metricsService.increment(auditType.name)
+        Ok
+      }
+      .recover { case NonFatal(e) =>
+        logger.error("Failed to delete draft and locks", e)
+        InternalServerError
+      }
   }
+
 }

@@ -30,7 +30,9 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 import scala.xml.NodeSeq
 
-class ApiConnector @Inject() (http: HttpClientV2)(implicit ec: ExecutionContext, appConfig: AppConfig) extends HttpErrorFunctions with Logging {
+class ApiConnector @Inject() (http: HttpClientV2)(implicit ec: ExecutionContext, appConfig: AppConfig)
+    extends HttpErrorFunctions
+    with Logging {
 
   def getDeparture(lrn: String, version: Phase)(implicit hc: HeaderCarrier): Future[Option[Departure]] = {
     val url = url"${appConfig.apiUrl}/movements/departures"
@@ -58,7 +60,9 @@ class ApiConnector @Inject() (http: HttpClientV2)(implicit ec: ExecutionContext,
       .execute[Messages]
   }
 
-  def submitAmendment(departureId: String, xml: NodeSeq, version: Phase)(implicit hc: HeaderCarrier): Future[HttpResponse] = {
+  def submitAmendment(departureId: String, xml: NodeSeq, version: Phase)(
+      implicit hc: HeaderCarrier
+  ): Future[HttpResponse] = {
     val url = url"${appConfig.apiUrl}/movements/departures/$departureId/messages"
     submit(url, xml, version)
   }
@@ -69,9 +73,9 @@ class ApiConnector @Inject() (http: HttpClientV2)(implicit ec: ExecutionContext,
   }
 
   private def submit(
-    url: URL,
-    xml: NodeSeq,
-    version: Phase
+      url: URL,
+      xml: NodeSeq,
+      version: Phase
   )(implicit hc: HeaderCarrier): Future[HttpResponse] =
     http
       .post(url)
@@ -79,4 +83,5 @@ class ApiConnector @Inject() (http: HttpClientV2)(implicit ec: ExecutionContext,
       .setHeader(CONTENT_TYPE -> "application/xml")
       .withBody(xml)
       .execute[HttpResponse]
+
 }

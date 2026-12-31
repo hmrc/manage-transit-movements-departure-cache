@@ -28,10 +28,12 @@ trait AuthenticateActionProvider {
 object AuthenticateActionProvider {
 
   class AuthenticateActionProviderImpl @Inject() (
-    authenticate: AuthenticateAction
+      authenticate: AuthenticateAction
   ) extends AuthenticateActionProvider {
 
     override def apply(): ActionRefiner[Request, AuthenticatedRequest] =
       authenticate
+
   }
+
 }

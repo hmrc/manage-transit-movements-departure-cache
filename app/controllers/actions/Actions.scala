@@ -22,14 +22,15 @@ import play.api.mvc.{ActionBuilder, AnyContent, DefaultActionBuilder}
 import javax.inject.Inject
 
 class Actions @Inject() (
-  buildDefault: DefaultActionBuilder,
-  authenticateActionProvider: AuthenticateActionProvider,
-  versionedAction: VersionedAction
+    buildDefault: DefaultActionBuilder,
+    authenticateActionProvider: AuthenticateActionProvider,
+    versionedAction: VersionedAction
 ) {
 
   def authenticate(): ActionBuilder[AuthenticatedRequest, AnyContent] =
-    buildDefault andThen authenticateActionProvider()
+    buildDefault.andThen(authenticateActionProvider())
 
   def authenticateAndGetVersion(): ActionBuilder[VersionedRequest, AnyContent] =
-    authenticate() andThen versionedAction
+    authenticate().andThen(versionedAction)
+
 }

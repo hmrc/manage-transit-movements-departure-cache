@@ -41,4 +41,5 @@ class MetricsService @Inject() (metrics: Metrics) {
 
   def increment(name: String): Unit =
     registry.counter(name).inc()
+
 }

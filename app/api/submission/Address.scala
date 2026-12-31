@@ -18,30 +18,35 @@ package api.submission
 
 import generated.*
 import play.api.libs.functional.syntax.*
-import play.api.libs.json.{__, Reads}
+import play.api.libs.json.{Reads, __}
 
 object addressType {
 
-  def optionalReads[T](apply: (String, Option[String], String, String) => T): Reads[Option[T]] = (
-    (__ \ "address" \ "numberAndStreet").readNullable[String] and
-      (__ \ "address" \ "postalCode").readNullable[String] and
-      (__ \ "address" \ "city").readNullable[String] and
-      (__ \ "country" \ "code").readNullable[String]
-  ).tupled.map {
-    case (Some(streetAndNumber), postcode, Some(city), Some(country)) =>
-      Some(apply(streetAndNumber, postcode, city, country))
-    case _ => None
-  }
+  def optionalReads[T](apply: (String, Option[String], String, String) => T): Reads[Option[T]] =
+    (__ \ "address" \ "numberAndStreet")
+      .readNullable[String]
+      .and((__ \ "address" \ "postalCode").readNullable[String])
+      .and((__ \ "address" \ "city").readNullable[String])
+      .and((__ \ "country" \ "code").readNullable[String])
+      .tupled
+      .map {
+        case (Some(streetAndNumber), postcode, Some(city), Some(country)) =>
+          Some(apply(streetAndNumber, postcode, city, country))
+        case _ => None
+      }
+
 }
 
 object addressType06 {
 
   implicit val optionalReads: Reads[Option[AddressType06]] =
     addressType.optionalReads(AddressType06.apply)
+
 }
 
 object addressType14 {
 
   implicit val optionalReads: Reads[Option[AddressType14]] =
     addressType.optionalReads(AddressType14.apply)
+
 }

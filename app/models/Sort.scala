@@ -47,6 +47,7 @@ object Sort {
       override def sortBy(fields: String*): Bson = descending(fields*)
       override def toString: String              = "dsc"
     }
+
   }
 
   sealed trait Field
@@ -60,6 +61,7 @@ object Sort {
     case object CreatedAt extends Field {
       override def toString: String = "createdAt"
     }
+
   }
 
   case object SortByLRNAsc extends Sort {
@@ -88,4 +90,5 @@ object Sort {
     case Some(SortByCreatedAtAsc.convertParams) => SortByCreatedAtAsc
     case _                                      => SortByCreatedAtDesc
   }
+
 }

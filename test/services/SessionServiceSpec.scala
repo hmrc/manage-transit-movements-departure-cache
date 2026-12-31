@@ -42,10 +42,7 @@ class SessionServiceSpec extends SpecBase with MongoSupport {
 
       val future = sessionService.deleteUserAnswersAndLocks(eoriNumber, lrn)
 
-      whenReady[Unit, Assertion](future) {
-        result =>
-          result shouldEqual ()
-      }
+      whenReady[Unit, Assertion](future)(result => result shouldEqual ())
     }
 
     "fail when user answers removal was not acknowledged" in {
@@ -55,10 +52,7 @@ class SessionServiceSpec extends SpecBase with MongoSupport {
 
       val future = sessionService.deleteUserAnswersAndLocks(eoriNumber, lrn)
 
-      whenReady[Throwable, Assertion](future.failed) {
-        result =>
-          result shouldBe a[Exception]
-      }
+      whenReady[Throwable, Assertion](future.failed)(result => result shouldBe a[Exception])
     }
 
     "fail when user answers removal throws exception" in {
@@ -68,10 +62,7 @@ class SessionServiceSpec extends SpecBase with MongoSupport {
 
       val future = sessionService.deleteUserAnswersAndLocks(eoriNumber, lrn)
 
-      whenReady[Throwable, Assertion](future.failed) {
-        result =>
-          result shouldBe a[Throwable]
-      }
+      whenReady[Throwable, Assertion](future.failed)(result => result shouldBe a[Throwable])
     }
 
     "fail when lock removal was not acknowledged" in {
@@ -81,10 +72,7 @@ class SessionServiceSpec extends SpecBase with MongoSupport {
 
       val future = sessionService.deleteUserAnswersAndLocks(eoriNumber, lrn)
 
-      whenReady[Throwable, Assertion](future.failed) {
-        result =>
-          result shouldBe a[Exception]
-      }
+      whenReady[Throwable, Assertion](future.failed)(result => result shouldBe a[Exception])
     }
 
     "fail when lock removal throws exception" in {
@@ -94,10 +82,8 @@ class SessionServiceSpec extends SpecBase with MongoSupport {
 
       val future = sessionService.deleteUserAnswersAndLocks(eoriNumber, lrn)
 
-      whenReady[Throwable, Assertion](future.failed) {
-        result =>
-          result shouldBe a[Throwable]
-      }
+      whenReady[Throwable, Assertion](future.failed)(result => result shouldBe a[Throwable])
     }
   }
+
 }

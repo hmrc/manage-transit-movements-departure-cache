@@ -502,7 +502,8 @@ class ConsignmentSpec extends SpecBase with Generators {
 
       "convert to API format without documents" in {
 
-        val json: JsValue = Json.parse(s"""
+        val json: JsValue = Json.parse(
+          s"""
              |{
              |  "_id" : "$uuid",
              |  "lrn" : "$lrn",
@@ -981,7 +982,8 @@ class ConsignmentSpec extends SpecBase with Generators {
              |  "createdAt" : "2022-09-05T15:58:44.188Z",
              |  "lastUpdated" : "2022-09-07T10:33:23.472Z"
              |}
-             |""".stripMargin)
+             |""".stripMargin
+        )
 
         val uA: UserAnswers = json.as[UserAnswers]
 
@@ -1949,32 +1951,32 @@ class ConsignmentSpec extends SpecBase with Generators {
 
       "identification is not inferred" in {
         val json: JsValue = Json.parse(s"""
-            |{
-            |  "transportDetails" : {
-            |    "transportMeans" : {
-            |      "active" : [
-            |        {
-            |          "identification" : {
-            |            "code": "10",
-            |            "description": "IMO Ship Identification Number"
-            |          },
-            |          "identificationNumber" : "active id number",
-            |          "customsOfficeActiveBorder" : {
-            |            "id" : "IT018101",
-            |            "name" : "Aeroporto Bari - Palese",
-            |            "phoneNumber" : "0039 0805316196"
-            |          },
-            |          "nationality" : {
-            |            "code" : "ES",
-            |            "desc" : "Spain"
-            |          },
-            |          "conveyanceReferenceNumber" : "conveyance ref number"
-            |        }
-            |      ]
-            |    }
-            |  }
-            |}
-            |""".stripMargin)
+                                          |{
+                                          |  "transportDetails" : {
+                                          |    "transportMeans" : {
+                                          |      "active" : [
+                                          |        {
+                                          |          "identification" : {
+                                          |            "code": "10",
+                                          |            "description": "IMO Ship Identification Number"
+                                          |          },
+                                          |          "identificationNumber" : "active id number",
+                                          |          "customsOfficeActiveBorder" : {
+                                          |            "id" : "IT018101",
+                                          |            "name" : "Aeroporto Bari - Palese",
+                                          |            "phoneNumber" : "0039 0805316196"
+                                          |          },
+                                          |          "nationality" : {
+                                          |            "code" : "ES",
+                                          |            "desc" : "Spain"
+                                          |          },
+                                          |          "conveyanceReferenceNumber" : "conveyance ref number"
+                                          |        }
+                                          |      ]
+                                          |    }
+                                          |  }
+                                          |}
+                                          |""".stripMargin)
 
         val result: Seq[ActiveBorderTransportMeansType03] =
           json.as[Seq[ActiveBorderTransportMeansType03]](activeBorderTransportMeansReads)
@@ -1993,32 +1995,32 @@ class ConsignmentSpec extends SpecBase with Generators {
 
       "identification is inferred" in {
         val json: JsValue = Json.parse(s"""
-            |{
-            |  "transportDetails" : {
-            |    "transportMeans" : {
-            |      "active" : [
-            |        {
-            |          "inferredIdentification" : {
-            |            "code": "21",
-            |            "description": "Train Number"
-            |          },
-            |          "identificationNumber" : "active id number",
-            |          "customsOfficeActiveBorder" : {
-            |            "id" : "IT018101",
-            |            "name" : "Aeroporto Bari - Palese",
-            |            "phoneNumber" : "0039 0805316196"
-            |          },
-            |          "nationality" : {
-            |            "code" : "ES",
-            |            "desc" : "Spain"
-            |          },
-            |          "conveyanceReferenceNumber" : "conveyance ref number"
-            |        }
-            |      ]
-            |    }
-            |  }
-            |}
-            |""".stripMargin)
+                                          |{
+                                          |  "transportDetails" : {
+                                          |    "transportMeans" : {
+                                          |      "active" : [
+                                          |        {
+                                          |          "inferredIdentification" : {
+                                          |            "code": "21",
+                                          |            "description": "Train Number"
+                                          |          },
+                                          |          "identificationNumber" : "active id number",
+                                          |          "customsOfficeActiveBorder" : {
+                                          |            "id" : "IT018101",
+                                          |            "name" : "Aeroporto Bari - Palese",
+                                          |            "phoneNumber" : "0039 0805316196"
+                                          |          },
+                                          |          "nationality" : {
+                                          |            "code" : "ES",
+                                          |            "desc" : "Spain"
+                                          |          },
+                                          |          "conveyanceReferenceNumber" : "conveyance ref number"
+                                          |        }
+                                          |      ]
+                                          |    }
+                                          |  }
+                                          |}
+                                          |""".stripMargin)
 
         val result: Seq[ActiveBorderTransportMeansType03] =
           json.as[Seq[ActiveBorderTransportMeansType03]](activeBorderTransportMeansReads)
@@ -2039,21 +2041,21 @@ class ConsignmentSpec extends SpecBase with Generators {
     "locationOfGoodsType04 reads is called" when {
       "type of location and qualifier of identification is not inferred" in {
         val json = Json.parse(s"""
-             |{
-             |  "typeOfLocation" : {
-             |    "type": "C",
-             |    "description": "Approved place"
-             |  },
-             |  "qualifierOfIdentification" : {
-             |    "qualifier": "U",
-             |    "description": "UN/LOCODE"
-             |  },
-             |  "identifier" : {
-             |    "unLocode" : "UNLOCODE",
-             |    "addContact" : false
-             |  }
-             |}
-             |""".stripMargin)
+                                 |{
+                                 |  "typeOfLocation" : {
+                                 |    "type": "C",
+                                 |    "description": "Approved place"
+                                 |  },
+                                 |  "qualifierOfIdentification" : {
+                                 |    "qualifier": "U",
+                                 |    "description": "UN/LOCODE"
+                                 |  },
+                                 |  "identifier" : {
+                                 |    "unLocode" : "UNLOCODE",
+                                 |    "addContact" : false
+                                 |  }
+                                 |}
+                                 |""".stripMargin)
 
         val result = json.as[LocationOfGoodsType04](locationOfGoodsType04.reads)
 
@@ -2074,22 +2076,22 @@ class ConsignmentSpec extends SpecBase with Generators {
 
       "type of location and qualifier of identification is inferred" in {
         val json = Json.parse(s"""
-             |{
-             |  "inferredTypeOfLocation" : {
-             |    "type": "B",
-             |    "description": "Authorised place"
-             |  },
-             |  "inferredQualifierOfIdentification" : {
-             |    "qualifier": "Y",
-             |    "description": "Authorisation number"
-             |  },
-             |  "identifier" : {
-             |    "authorisationNumber" : "authorisation number",
-             |    "addAdditionalIdentifier" : false,
-             |    "addContact" : false
-             |  }
-             |}
-             |""".stripMargin)
+                                 |{
+                                 |  "inferredTypeOfLocation" : {
+                                 |    "type": "B",
+                                 |    "description": "Authorised place"
+                                 |  },
+                                 |  "inferredQualifierOfIdentification" : {
+                                 |    "qualifier": "Y",
+                                 |    "description": "Authorisation number"
+                                 |  },
+                                 |  "identifier" : {
+                                 |    "authorisationNumber" : "authorisation number",
+                                 |    "addAdditionalIdentifier" : false,
+                                 |    "addContact" : false
+                                 |  }
+                                 |}
+                                 |""".stripMargin)
 
         val result = json.as[LocationOfGoodsType04](locationOfGoodsType04.reads)
 
@@ -2112,19 +2114,19 @@ class ConsignmentSpec extends SpecBase with Generators {
     "transportEquipmentReads is called" when {
       "there are no transport equipments" in {
         val json = Json.parse("""
-            |{
-            |  "transportDetails" : {
-            |    "addTransportEquipmentYesNo" : false
-            |  },
-            |  "items" : {
-            |    "items" : [
-            |      {},
-            |      {},
-            |      {}
-            |    ]
-            |  }
-            |}
-            |""".stripMargin)
+                                |{
+                                |  "transportDetails" : {
+                                |    "addTransportEquipmentYesNo" : false
+                                |  },
+                                |  "items" : {
+                                |    "items" : [
+                                |      {},
+                                |      {},
+                                |      {}
+                                |    ]
+                                |  }
+                                |}
+                                |""".stripMargin)
 
         val result = json.as[Seq[TransportEquipmentType03]](transportEquipmentReads)
 
@@ -2133,41 +2135,41 @@ class ConsignmentSpec extends SpecBase with Generators {
 
       "there is one transport equipment" in {
         val json = Json.parse("""
-            |{
-            |  "transportDetails" : {
-            |    "addTransportEquipmentYesNo" : true,
-            |    "equipmentsAndCharges" : {
-            |      "equipments" : [
-            |        {
-            |          "containerIdentificationNumber" : "container id 1",
-            |          "seals" : [
-            |            {
-            |              "identificationNumber" : "seal 1"
-            |            },
-            |            {
-            |              "identificationNumber" : "seal 2"
-            |            }
-            |          ],
-            |          "uuid" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-            |        }
-            |      ]
-            |    }
-            |  },
-            |  "items" : {
-            |    "items" : [
-            |      {
-            |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-            |      },
-            |      {
-            |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-            |      },
-            |      {
-            |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-            |      }
-            |    ]
-            |  }
-            |}
-            |""".stripMargin)
+                                |{
+                                |  "transportDetails" : {
+                                |    "addTransportEquipmentYesNo" : true,
+                                |    "equipmentsAndCharges" : {
+                                |      "equipments" : [
+                                |        {
+                                |          "containerIdentificationNumber" : "container id 1",
+                                |          "seals" : [
+                                |            {
+                                |              "identificationNumber" : "seal 1"
+                                |            },
+                                |            {
+                                |              "identificationNumber" : "seal 2"
+                                |            }
+                                |          ],
+                                |          "uuid" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                |        }
+                                |      ]
+                                |    }
+                                |  },
+                                |  "items" : {
+                                |    "items" : [
+                                |      {
+                                |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                |      },
+                                |      {
+                                |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                |      },
+                                |      {
+                                |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                |      }
+                                |    ]
+                                |  }
+                                |}
+                                |""".stripMargin)
 
         val result = json.as[Seq[TransportEquipmentType03]](transportEquipmentReads)
 
@@ -2192,47 +2194,47 @@ class ConsignmentSpec extends SpecBase with Generators {
       "there are multiple transport equipments" when {
         "all have been attached to an item" in {
           val json = Json.parse("""
-              |{
-              |  "transportDetails" : {
-              |    "addTransportEquipmentYesNo" : true,
-              |    "equipmentsAndCharges" : {
-              |      "equipments" : [
-              |        {
-              |          "containerIdentificationNumber" : "container id 1",
-              |          "seals" : [],
-              |          "uuid" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-              |        },
-              |        {
-              |          "containerIdentificationNumber" : "container id 2",
-              |          "seals" : [],
-              |          "uuid" : "b8f72766-3781-49f2-8788-db8913d41f8c"
-              |        },
-              |        {
-              |          "containerIdentificationNumber" : "container id 3",
-              |          "seals" : [],
-              |          "uuid" : "00602057-2652-43f4-8fe5-d97460d708ec"
-              |        }
-              |      ]
-              |    }
-              |  },
-              |  "items" : {
-              |    "items" : [
-              |      {
-              |        "transportEquipment" : "00602057-2652-43f4-8fe5-d97460d708ec"
-              |      },
-              |      {
-              |        "transportEquipment" : "b8f72766-3781-49f2-8788-db8913d41f8c"
-              |      },
-              |      {
-              |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-              |      },
-              |      {
-              |        "transportEquipment" : "00602057-2652-43f4-8fe5-d97460d708ec"
-              |      }
-              |    ]
-              |  }
-              |}
-              |""".stripMargin)
+                                  |{
+                                  |  "transportDetails" : {
+                                  |    "addTransportEquipmentYesNo" : true,
+                                  |    "equipmentsAndCharges" : {
+                                  |      "equipments" : [
+                                  |        {
+                                  |          "containerIdentificationNumber" : "container id 1",
+                                  |          "seals" : [],
+                                  |          "uuid" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                  |        },
+                                  |        {
+                                  |          "containerIdentificationNumber" : "container id 2",
+                                  |          "seals" : [],
+                                  |          "uuid" : "b8f72766-3781-49f2-8788-db8913d41f8c"
+                                  |        },
+                                  |        {
+                                  |          "containerIdentificationNumber" : "container id 3",
+                                  |          "seals" : [],
+                                  |          "uuid" : "00602057-2652-43f4-8fe5-d97460d708ec"
+                                  |        }
+                                  |      ]
+                                  |    }
+                                  |  },
+                                  |  "items" : {
+                                  |    "items" : [
+                                  |      {
+                                  |        "transportEquipment" : "00602057-2652-43f4-8fe5-d97460d708ec"
+                                  |      },
+                                  |      {
+                                  |        "transportEquipment" : "b8f72766-3781-49f2-8788-db8913d41f8c"
+                                  |      },
+                                  |      {
+                                  |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                  |      },
+                                  |      {
+                                  |        "transportEquipment" : "00602057-2652-43f4-8fe5-d97460d708ec"
+                                  |      }
+                                  |    ]
+                                  |  }
+                                  |}
+                                  |""".stripMargin)
 
           val result = json.as[Seq[TransportEquipmentType03]](transportEquipmentReads)
 
@@ -2270,41 +2272,41 @@ class ConsignmentSpec extends SpecBase with Generators {
 
         "some have not been attached to an item" in {
           val json = Json.parse("""
-              |{
-              |  "transportDetails" : {
-              |    "addTransportEquipmentYesNo" : true,
-              |    "equipmentsAndCharges" : {
-              |      "equipments" : [
-              |        {
-              |          "containerIdentificationNumber" : "container id 1",
-              |          "seals" : [],
-              |          "uuid" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-              |        },
-              |        {
-              |          "containerIdentificationNumber" : "container id 2",
-              |          "seals" : [],
-              |          "uuid" : "b8f72766-3781-49f2-8788-db8913d41f8c"
-              |        },
-              |        {
-              |          "containerIdentificationNumber" : "container id 3",
-              |          "seals" : [],
-              |          "uuid" : "00602057-2652-43f4-8fe5-d97460d708ec"
-              |        }
-              |      ]
-              |    }
-              |  },
-              |  "items" : {
-              |    "items" : [
-              |      {
-              |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
-              |      },
-              |      {
-              |        "transportEquipment" : "00602057-2652-43f4-8fe5-d97460d708ec"
-              |      }
-              |    ]
-              |  }
-              |}
-              |""".stripMargin)
+                                  |{
+                                  |  "transportDetails" : {
+                                  |    "addTransportEquipmentYesNo" : true,
+                                  |    "equipmentsAndCharges" : {
+                                  |      "equipments" : [
+                                  |        {
+                                  |          "containerIdentificationNumber" : "container id 1",
+                                  |          "seals" : [],
+                                  |          "uuid" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                  |        },
+                                  |        {
+                                  |          "containerIdentificationNumber" : "container id 2",
+                                  |          "seals" : [],
+                                  |          "uuid" : "b8f72766-3781-49f2-8788-db8913d41f8c"
+                                  |        },
+                                  |        {
+                                  |          "containerIdentificationNumber" : "container id 3",
+                                  |          "seals" : [],
+                                  |          "uuid" : "00602057-2652-43f4-8fe5-d97460d708ec"
+                                  |        }
+                                  |      ]
+                                  |    }
+                                  |  },
+                                  |  "items" : {
+                                  |    "items" : [
+                                  |      {
+                                  |        "transportEquipment" : "ea575adc-1ab8-4d78-bd76-5eb893def371"
+                                  |      },
+                                  |      {
+                                  |        "transportEquipment" : "00602057-2652-43f4-8fe5-d97460d708ec"
+                                  |      }
+                                  |    ]
+                                  |  }
+                                  |}
+                                  |""".stripMargin)
 
           val result = json.as[Seq[TransportEquipmentType03]](transportEquipmentReads)
 
@@ -2335,13 +2337,13 @@ class ConsignmentSpec extends SpecBase with Generators {
     "commodityType10 reads is called" when {
       "commodity code defined" in {
         val json = Json.parse("""
-            |{
-            |  "description" : "Description",
-            |  "commodityCode" : "commodity code",
-            |  "combinedNomenclatureCode" : "CN code",
-            |  "grossWeight" : 123.456
-            |}
-            |""".stripMargin)
+                                |{
+                                |  "description" : "Description",
+                                |  "commodityCode" : "commodity code",
+                                |  "combinedNomenclatureCode" : "CN code",
+                                |  "grossWeight" : 123.456
+                                |}
+                                |""".stripMargin)
 
         val result = json.as[CommodityType10](commodityType10.reads)
 
@@ -2361,11 +2363,11 @@ class ConsignmentSpec extends SpecBase with Generators {
 
       "commodity code undefined" in {
         val json = Json.parse("""
-            |{
-            |  "description" : "Description",
-            |  "grossWeight" : 123.456
-            |}
-            |""".stripMargin)
+                                |{
+                                |  "description" : "Description",
+                                |  "grossWeight" : 123.456
+                                |}
+                                |""".stripMargin)
 
         val result = json.as[CommodityType10](commodityType10.reads)
 
@@ -2382,10 +2384,10 @@ class ConsignmentSpec extends SpecBase with Generators {
     "departureTransportMeansReads is called" when {
       "there are no departure transport means" in {
         val json = Json.parse("""
-            |{
-            |  "transportDetails" : {}
-            |}
-            |""".stripMargin)
+                                |{
+                                |  "transportDetails" : {}
+                                |}
+                                |""".stripMargin)
 
         val result = json.as[Seq[DepartureTransportMeansType01]](consignmentType23.departureTransportMeansReads)
 
@@ -2394,26 +2396,26 @@ class ConsignmentSpec extends SpecBase with Generators {
 
       "there is a departure transport means" in {
         val json = Json.parse("""
-            |{
-            |  "transportDetails" : {
-            |    "transportMeans" : {
-            |      "departure" : [
-            |        {
-            |          "identification" : {
-            |            "type": "10",
-            |            "description": "IMO Ship Identification Number"
-            |          },
-            |          "meansIdentificationNumber" : "means id number",
-            |          "vehicleCountry" : {
-            |            "code" : "FR",
-            |            "desc" : "France"
-            |          }
-            |        }
-            |      ]
-            |    }
-            |  }
-            |}
-            |""".stripMargin)
+                                |{
+                                |  "transportDetails" : {
+                                |    "transportMeans" : {
+                                |      "departure" : [
+                                |        {
+                                |          "identification" : {
+                                |            "type": "10",
+                                |            "description": "IMO Ship Identification Number"
+                                |          },
+                                |          "meansIdentificationNumber" : "means id number",
+                                |          "vehicleCountry" : {
+                                |            "code" : "FR",
+                                |            "desc" : "France"
+                                |          }
+                                |        }
+                                |      ]
+                                |    }
+                                |  }
+                                |}
+                                |""".stripMargin)
 
         val result = json.as[Seq[DepartureTransportMeansType01]](consignmentType23.departureTransportMeansReads)
 
@@ -2430,7 +2432,8 @@ class ConsignmentSpec extends SpecBase with Generators {
   }
 
   private def getUserAnswersJson(inlandMode: String) = {
-    Json.parse(s"""
+    Json.parse(
+      s"""
          |{
          |  "_id" : "$uuid",
          |  "lrn" : "$lrn",
@@ -3051,6 +3054,8 @@ class ConsignmentSpec extends SpecBase with Generators {
          |  "createdAt" : "2022-09-05T15:58:44.188Z",
          |  "lastUpdated" : "2022-09-07T10:33:23.472Z"
          |}
-         |""".stripMargin)
+         |""".stripMargin
+    )
   }
+
 }

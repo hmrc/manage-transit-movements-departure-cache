@@ -28,27 +28,25 @@ class MovementReferenceNumberSpec extends AnyFreeSpec with Generators with Match
 
   "a Local Reference Number" - {
 
-    "must deserialise" in {
-
-      forAll(arbitrary[MovementReferenceNumber]) {
-        mrn =>
-          val json: JsValue = Json.parse(s"""
-               |{
-               |    "movementReferenceNumber" : "${mrn.value.get}"
-               |}
-               |""".stripMargin)
-          json.as[MovementReferenceNumber] mustEqual mrn
+    "must deserialise" in
+      forAll(arbitrary[MovementReferenceNumber]) { mrn =>
+        val json: JsValue = Json.parse(s"""
+                                          |{
+                                          |    "movementReferenceNumber" : "${mrn.value.get}"
+                                          |}
+                                          |""".stripMargin)
+        json.as[MovementReferenceNumber] mustEqual mrn
       }
-    }
 
     "must deserialise when empty" in {
 
       val mrn = MovementReferenceNumber(None)
       val json: JsValue = Json.parse(s"""
-               |{
-               |}
-               |""".stripMargin)
+                                        |{
+                                        |}
+                                        |""".stripMargin)
       json.as[MovementReferenceNumber] mustEqual mrn
     }
   }
+
 }

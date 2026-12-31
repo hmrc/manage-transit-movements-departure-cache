@@ -23,4 +23,5 @@ object AppDependencies {
     "org.scalatestplus"   %% "scalacheck-1-17"         % "3.2.18.0",
     "com.vladsch.flexmark" % "flexmark-all"            % "0.64.8"
   ).map(_ % "test")
+
 }

@@ -29,7 +29,7 @@ import scala.xml.NodeSeq
 
 class ApiConnectorSpec extends ItSpecBase with WireMockServerHandler {
 
-  implicit override val hc: HeaderCarrier = HeaderCarrier(
+  override implicit val hc: HeaderCarrier = HeaderCarrier(
     otherHeaders = Seq(ACCEPT -> "application/vnd.hmrc.2.1+json")
   )
 
@@ -48,34 +48,35 @@ class ApiConnectorSpec extends ItSpecBase with WireMockServerHandler {
 
       val url = s"/movements/departures?localReferenceNumber=$lrn"
 
-      val responseJson: JsValue = Json.parse(s"""
-           |{
-           |  "_links": {
-           |    "self": {
-           |      "href": "/customs/transits/movements/departures"
-           |    }
-           |  },
-           |  "departures": [
-           |    {
-           |      "_links": {
-           |        "self": {
-           |          "href": "/customs/transits/movements/departures/63651574c3447b12"
-           |        },
-           |        "messages": {
-           |          "href": "/customs/transits/movements/departures/63651574c3447b12/messages"
-           |        }
-           |      },
-           |      "id": "$departureId",
-           |      "movementReferenceNumber": "27WF9X1FQ9RCKN0TM3",
-           |      "localReferenceNumber": "$lrn",
-           |      "created": "2022-11-04T13:36:52.332Z",
-           |      "updated": "2022-11-04T13:36:52.332Z",
-           |      "enrollmentEORINumber": "9999912345",
-           |      "movementEORINumber": "GB1234567890"
-           |    }
-           |  ]
-           |}
-           |""".stripMargin)
+      val responseJson: JsValue =
+        Json.parse(s"""
+                      |{
+                      |  "_links": {
+                      |    "self": {
+                      |      "href": "/customs/transits/movements/departures"
+                      |    }
+                      |  },
+                      |  "departures": [
+                      |    {
+                      |      "_links": {
+                      |        "self": {
+                      |          "href": "/customs/transits/movements/departures/63651574c3447b12"
+                      |        },
+                      |        "messages": {
+                      |          "href": "/customs/transits/movements/departures/63651574c3447b12/messages"
+                      |        }
+                      |      },
+                      |      "id": "$departureId",
+                      |      "movementReferenceNumber": "27WF9X1FQ9RCKN0TM3",
+                      |      "localReferenceNumber": "$lrn",
+                      |      "created": "2022-11-04T13:36:52.332Z",
+                      |      "updated": "2022-11-04T13:36:52.332Z",
+                      |      "enrollmentEORINumber": "9999912345",
+                      |      "movementEORINumber": "GB1234567890"
+                      |    }
+                      |  ]
+                      |}
+                      |""".stripMargin)
 
       "return Departures in phase 5" in {
         server.stubFor(
@@ -107,25 +108,26 @@ class ApiConnectorSpec extends ItSpecBase with WireMockServerHandler {
 
       val mrn = "27WF9X1FQ9RCKN0TM3"
 
-      val responseJson: JsValue = Json.parse(s"""
-           |{
-           |  "_links": {
-           |    "self": {
-           |      "href": "/customs/transits/movements/departures/$departureId"
-           |    },
-           |    "messages": {
-           |      "href": "/customs/transits/movements/departures/$departureId/messages"
-           |    }
-           |  },
-           |  "id": "$departureId",
-           |  "movementReferenceNumber": "$mrn",
-           |  "localReferenceNumber": "3CnsTh79I7vtOy6",
-           |  "created": "2022-11-04T13:36:52.332Z",
-           |  "updated": "2022-11-04T13:36:52.332Z",
-           |  "enrollmentEORINumber": "9999912345",
-           |  "movementEORINumber": "GB1234567890"
-           |}
-           |""".stripMargin)
+      val responseJson: JsValue =
+        Json.parse(s"""
+                      |{
+                      |  "_links": {
+                      |    "self": {
+                      |      "href": "/customs/transits/movements/departures/$departureId"
+                      |    },
+                      |    "messages": {
+                      |      "href": "/customs/transits/movements/departures/$departureId/messages"
+                      |    }
+                      |  },
+                      |  "id": "$departureId",
+                      |  "movementReferenceNumber": "$mrn",
+                      |  "localReferenceNumber": "3CnsTh79I7vtOy6",
+                      |  "created": "2022-11-04T13:36:52.332Z",
+                      |  "updated": "2022-11-04T13:36:52.332Z",
+                      |  "enrollmentEORINumber": "9999912345",
+                      |  "movementEORINumber": "GB1234567890"
+                      |}
+                      |""".stripMargin)
 
       "return MRN in phase 5" in {
         server.stubFor(
@@ -151,7 +153,8 @@ class ApiConnectorSpec extends ItSpecBase with WireMockServerHandler {
     "getMessages" must {
       val url = s"/movements/departures/$departureId/messages"
 
-      val responseJson: JsValue = Json.parse("""
+      val responseJson: JsValue = Json.parse(
+        """
           |{
           |  "_links": {
           |      "self": {
@@ -194,7 +197,8 @@ class ApiConnectorSpec extends ItSpecBase with WireMockServerHandler {
           |    }
           |  ]
           |}
-          |""".stripMargin)
+          |""".stripMargin
+      )
 
       "return messages in phase 5" in {
         server.stubFor(
@@ -406,4 +410,5 @@ class ApiConnectorSpec extends ItSpecBase with WireMockServerHandler {
       }
     }
   }
+
 }

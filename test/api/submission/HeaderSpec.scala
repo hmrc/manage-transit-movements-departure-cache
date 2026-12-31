@@ -44,104 +44,97 @@ class HeaderSpec extends SpecBase with ScalaCheckPropertyChecks {
 
       def uA(officeOfDepartureCountryId: String): UserAnswers = {
         val json: JsValue = Json.parse(s"""
-             |{
-             |  "_id" : "$uuid",
-             |  "lrn" : "$lrn",
-             |  "eoriNumber" : "$eoriNumber",
-             |  "isSubmitted" : "notSubmitted",
-             |  "data" : {
-             |    "preTaskList" : {
-             |      "officeOfDeparture" : {
-             |        "id" : "foo",
-             |        "name" : "Birmingham Airport",
-             |        "phoneNumber" : "+44 (0)121 781 7850",
-             |        "countryId" : "$officeOfDepartureCountryId"
-             |      }
-             |    }
-             |  },
-             |  "tasks" : {},
-             |  "createdAt" : "2022-09-05T15:58:44.188Z",
-             |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
-             |  "isTransitional": false
-             |}
-             |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$uuid",
+                                          |  "lrn" : "$lrn",
+                                          |  "eoriNumber" : "$eoriNumber",
+                                          |  "isSubmitted" : "notSubmitted",
+                                          |  "data" : {
+                                          |    "preTaskList" : {
+                                          |      "officeOfDeparture" : {
+                                          |        "id" : "foo",
+                                          |        "name" : "Birmingham Airport",
+                                          |        "phoneNumber" : "+44 (0)121 781 7850",
+                                          |        "countryId" : "$officeOfDepartureCountryId"
+                                          |      }
+                                          |    }
+                                          |  },
+                                          |  "tasks" : {},
+                                          |  "createdAt" : "2022-09-05T15:58:44.188Z",
+                                          |  "lastUpdated" : "2022-09-07T10:33:23.472Z",
+                                          |  "isTransitional": false
+                                          |}
+                                          |""".stripMargin)
 
         json.as[UserAnswers]
       }
 
       "convert to API format" when {
         "declaration (IE015)" when {
-          "GB office of departure" in {
-            forAll(Gen.alphaNumStr) {
-              messageIdentification =>
-                when(mockDateTimeService.now).thenReturn(dateTime)
-                when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
+          "GB office of departure" in
+            forAll(Gen.alphaNumStr) { messageIdentification =>
+              when(mockDateTimeService.now).thenReturn(dateTime)
+              when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
 
-                val result = header.message(uA("GB"), CC015C)
+              val result = header.message(uA("GB"), CC015C)
 
-                result.messageSender shouldEqual eoriNumber
-                result.messageRecipient shouldEqual "NTA.GB"
-                result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
-                result.messageIdentification shouldEqual messageIdentification
-                result.messageType shouldEqual CC015C
-                result.correlationIdentifier shouldEqual None
+              result.messageSender shouldEqual eoriNumber
+              result.messageRecipient shouldEqual "NTA.GB"
+              result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
+              result.messageIdentification shouldEqual messageIdentification
+              result.messageType shouldEqual CC015C
+              result.correlationIdentifier shouldEqual None
             }
-          }
 
-          "XI office of departure" in {
-            forAll(Gen.alphaNumStr) {
-              messageIdentification =>
-                when(mockDateTimeService.now).thenReturn(dateTime)
-                when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
+          "XI office of departure" in
+            forAll(Gen.alphaNumStr) { messageIdentification =>
+              when(mockDateTimeService.now).thenReturn(dateTime)
+              when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
 
-                val result = header.message(uA("XI"), CC015C)
+              val result = header.message(uA("XI"), CC015C)
 
-                result.messageSender shouldEqual eoriNumber
-                result.messageRecipient shouldEqual "NTA.XI"
-                result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
-                result.messageIdentification shouldEqual messageIdentification
-                result.messageType shouldEqual CC015C
-                result.correlationIdentifier shouldEqual None
+              result.messageSender shouldEqual eoriNumber
+              result.messageRecipient shouldEqual "NTA.XI"
+              result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
+              result.messageIdentification shouldEqual messageIdentification
+              result.messageType shouldEqual CC015C
+              result.correlationIdentifier shouldEqual None
             }
-          }
         }
 
         "amendment (IE013)" when {
-          "GB office of departure" in {
-            forAll(Gen.alphaNumStr) {
-              messageIdentification =>
-                when(mockDateTimeService.now).thenReturn(dateTime)
-                when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
+          "GB office of departure" in
+            forAll(Gen.alphaNumStr) { messageIdentification =>
+              when(mockDateTimeService.now).thenReturn(dateTime)
+              when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
 
-                val result = header.message(uA("GB"), CC013C)
+              val result = header.message(uA("GB"), CC013C)
 
-                result.messageSender shouldEqual eoriNumber
-                result.messageRecipient shouldEqual "NTA.GB"
-                result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
-                result.messageIdentification shouldEqual messageIdentification
-                result.messageType shouldEqual CC013C
-                result.correlationIdentifier shouldEqual None
+              result.messageSender shouldEqual eoriNumber
+              result.messageRecipient shouldEqual "NTA.GB"
+              result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
+              result.messageIdentification shouldEqual messageIdentification
+              result.messageType shouldEqual CC013C
+              result.correlationIdentifier shouldEqual None
             }
-          }
 
-          "XI office of departure" in {
-            forAll(Gen.alphaNumStr) {
-              messageIdentification =>
-                when(mockDateTimeService.now).thenReturn(dateTime)
-                when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
+          "XI office of departure" in
+            forAll(Gen.alphaNumStr) { messageIdentification =>
+              when(mockDateTimeService.now).thenReturn(dateTime)
+              when(mockMessageIdentificationService.randomIdentifier).thenReturn(messageIdentification)
 
-                val result = header.message(uA("XI"), CC013C)
+              val result = header.message(uA("XI"), CC013C)
 
-                result.messageSender shouldEqual eoriNumber
-                result.messageRecipient shouldEqual "NTA.XI"
-                result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
-                result.messageIdentification shouldEqual messageIdentification
-                result.messageType shouldEqual CC013C
-                result.correlationIdentifier shouldEqual None
+              result.messageSender shouldEqual eoriNumber
+              result.messageRecipient shouldEqual "NTA.XI"
+              result.preparationDateAndTime shouldEqual XMLCalendar("2020-01-01T00:00:00")
+              result.messageIdentification shouldEqual messageIdentification
+              result.messageType shouldEqual CC013C
+              result.correlationIdentifier shouldEqual None
             }
-          }
         }
       }
     }
   }
+
 }

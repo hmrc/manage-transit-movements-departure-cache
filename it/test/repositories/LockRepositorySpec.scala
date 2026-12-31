@@ -114,4 +114,5 @@ class LockRepositorySpec extends LockRepositorySpecBase {
       }
     }
   }
+
 }

@@ -23,4 +23,5 @@ class FakeAuthenticateActionProvider(eoriNumber: String) extends AuthenticateAct
 
   override def apply(): ActionRefiner[Request, AuthenticatedRequest] =
     new FakeAuthenticateAction(eoriNumber)
+
 }

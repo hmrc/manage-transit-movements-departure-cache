@@ -213,9 +213,14 @@ class CacheControllerSpec extends CacheRepositorySpecBase {
 
         val urlResults = response.json \ "userAnswers" \\ "_links"
 
-        (urlResults.head \ "self" \ "href").validate[String].get shouldEqual controllers.routes.CacheController.get("AB123").url
-        (urlResults(1) \ "self" \ "href").validate[String].get shouldEqual controllers.routes.CacheController.get("CD123").url
+        (urlResults.head \ "self" \ "href")
+          .validate[String]
+          .get shouldEqual controllers.routes.CacheController.get("AB123").url
+        (urlResults(1) \ "self" \ "href")
+          .validate[String]
+          .get shouldEqual controllers.routes.CacheController.get("CD123").url
       }
     }
   }
+
 }

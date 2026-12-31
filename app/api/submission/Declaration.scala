@@ -70,4 +70,5 @@ class Declaration @Inject() (header: Header) {
 
   def attributes(version: Phase): Map[String, DataRecord[?]] =
     Map("@PhaseID" -> DataRecord(PhaseIDtype.fromString(version.id.toString, scope)))
+
 }

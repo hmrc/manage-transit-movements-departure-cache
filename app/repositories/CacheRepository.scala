@@ -35,9 +35,9 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class CacheRepository @Inject() (
-  mongoComponent: MongoComponent,
-  appConfig: AppConfig,
-  dateTimeService: DateTimeService
+    mongoComponent: MongoComponent,
+    appConfig: AppConfig,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext, sensitiveFormats: SensitiveFormats)
     extends PlayMongoRepository[UserAnswers](
       mongoComponent = mongoComponent,
@@ -104,12 +104,12 @@ class CacheRepository @Inject() (
   }
 
   def getAll(
-    eoriNumber: String,
-    lrn: Option[String] = None,
-    state: Option[SubmissionState] = None,
-    limit: Option[Int] = None,
-    skip: Option[Int] = None,
-    sortBy: Option[String] = None
+      eoriNumber: String,
+      lrn: Option[String] = None,
+      state: Option[SubmissionState] = None,
+      limit: Option[Int] = None,
+      skip: Option[Int] = None,
+      sortBy: Option[String] = None
   ): Future[UserAnswersSummary] = {
 
     val skipIndex: Int   = skip.getOrElse(0)
@@ -142,6 +142,7 @@ class CacheRepository @Inject() (
       totalMatchingDocuments
     )
   }
+
 }
 
 object CacheRepository {
@@ -151,7 +152,8 @@ object CacheRepository {
   def indexes(appConfig: AppConfig): Seq[IndexModel] = {
     val userAnswersCreatedAtIndex: IndexModel = IndexModel(
       keys = Indexes.ascending("createdAt"),
-      indexOptions = IndexOptions().name("user-answers-created-at-index").expireAfter(appConfig.mongoTtlInDays.toLong, TimeUnit.DAYS)
+      indexOptions =
+        IndexOptions().name("user-answers-created-at-index").expireAfter(appConfig.mongoTtlInDays.toLong, TimeUnit.DAYS)
     )
 
     val eoriNumberAndLrnCompoundIndex: IndexModel = IndexModel(
